@@ -178,11 +178,15 @@ CONFIG.memories.forEach((memory, index) => {
 
     img.alt = memory.caption;
 
+    img.onerror = () => {
+      photo.innerHTML = "FOTO AQUI ♡";
+    };
+
     photo.appendChild(img);
 
   } else {
 
-    photo.textContent = "sua foto aqui ♡";
+    photo.textContent = "FOTO AQUI ♡";
 
   }
 
@@ -213,7 +217,7 @@ CONFIG.letters.forEach(letter => {
 
   button.type = "button";
 
-  button.innerHTML = '<span class="letter-icon">✉</span>';
+  button.innerHTML = '<span class="letter-icon">💌</span>';
 
   const title = document.createElement("strong");
 
@@ -330,6 +334,8 @@ navLinks.querySelectorAll("a").forEach(link => {
     navLinks.classList.remove("open");
 
     menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.setAttribute("aria-label", "Abrir menu");
 
   });
 
