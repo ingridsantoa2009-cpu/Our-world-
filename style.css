@@ -799,3 +799,31 @@ h1 {
     display: none;
   }
 }
+/* BOTÃO BAIXAR APP */
+.install-app-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: calc(100% - 30px);
+    margin: 18px 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #A9C7E8;
+    color: #303238;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.install-app-btn span {
+    font-size: 19px;
+}
+
+.install-app-btn:hover {
+    background: #8FB5DF;
+    transform: translateY(-2px);
+}
