@@ -73,7 +73,7 @@ const data = {
 ["Fundamentos da Biologia","O que é Vida","Níveis de Organização Biológica","Introdução à Célula","Noções de Moléculas e Nutrientes","Noções de Metabolismo e Energia","Método Científico"],
 ["Citologia e Moléculas da Vida","Água e Sais Minerais","Biomoléculas Orgânicas","Organização Celular","Membrana Plasmática e Transportes Celulares","Citoplasma e Organelas","Núcleo Celular"],
 ["Metabolismo Energético","Metabolismo e ATP","Respiração Celular","Fermentação","Fotossíntese","Quimiossíntese"],
-  ["Biologia Molecular","Ácidos Nucleicos (DNA e RNA)","Replicação do DNA","Transcrição","Tradução e Código Genético","Mutações","Divisão Celular (Mitose e Meiose)"],
+["Biologia Molecular","Ácidos Nucleicos (DNA e RNA)","Replicação do DNA","Transcrição","Tradução e Código Genético","Mutações","Divisão Celular (Mitose e Meiose)"],
 ["Biotecnologia","Técnicas de Biotecnologia","Transgênicos e Organismos Geneticamente Modificados","Clonagem e Células-Tronco","Terapia Gênica e Edição Genética","Bioética e Implicações Sociais"],
 ["Evolução, Forma e Função dos Seres Vivos","Origem da Vida","Teorias Evolutivas","Evidências da Evolução","Mecanismos Evolutivos","Especiação e Isolamento Reprodutivo","Adaptação, Forma e Função","Evolução Humana"],
 ["Ecologia","Conceitos Fundamentais","Cadeia e Teia Alimentar","Fluxo de Energia e Pirâmides Ecológicas","Ciclos Biogeoquímicos","Relações Ecológicas","Dinâmica de Populações e Comunidades","Biomas Brasileiros e Mundiais"],
@@ -148,7 +148,7 @@ const data = {
 ["Introdução à Sociologia","O que é Sociologia","Contexto Histórico do Surgimento da Sociologia","Augusto Comte e o Positivismo","Sociologia e suas Áreas"],
 ["Émile Durkheim","Fato Social","Solidariedade Mecânica e Solidariedade Orgânica","Divisão Social do Trabalho","Anomia","O Suicídio","Consciência Coletiva"],
 ["Max Weber","Ação Social","Tipos de Dominação","Burocracia","A Ética Protestante e o Espírito do Capitalismo","Tipo Ideal","Estratificação Social em Weber"],
-  ["Karl Marx","Classes Sociais e Luta de Classes","Alienação do Trabalho","Ideologia e Superestrutura","Mais-Valia e Exploração"],
+["Karl Marx","Classes Sociais e Luta de Classes","Alienação do Trabalho","Ideologia e Superestrutura","Mais-Valia e Exploração"],
 ["Cultura e Identidade","Conceito de Cultura","Etnocentrismo e Relativismo Cultural","Cultura Erudita, Cultura Popular e Cultura de Massa","Indústria Cultural","Identidade e Alteridade","Patrimônio Cultural Material e Imaterial","Diversidade Cultural no Brasil"],
 ["Socialização e Instituições Sociais","Conceito de Socialização","Agentes de Socialização","Instituições Sociais","Família como Instituição","Religião como Instituição Social","Escola como Instituição Social"],
 ["Estratificação e Desigualdade Social","Formas de Estratificação","Desigualdade Social","Mobilidade Social","Desigualdade Racial no Brasil","Desigualdade de Gênero","Pobreza e Exclusão Social"],
@@ -300,7 +300,7 @@ function showHome(){
     <article class="subject-card" style="--accent:#F28C28" onclick="showPage('simulados')">
       <div class="emoji">▤</div>
       <h3>Simulados</h3>
-      <p>Guarde links para suas provas</p>
+      <p>Acesse simulados para praticar</p>
     </article>
   </div>`;
 
@@ -392,6 +392,20 @@ function showRedacao(){
     if(state.checks["Redação|"+i+"|"+j])d++;
   }));
 
+  let essays=JSON.parse(localStorage.getItem("redacoesEscritas")||"[]");
+
+  let oldDraft=localStorage.getItem("redacaoRascunho");
+  if(oldDraft && oldDraft.trim()){
+    essays.unshift({
+      id:Date.now().toString(),
+      title:"Meu rascunho anterior",
+      text:oldDraft,
+      createdAt:new Date().toLocaleString("pt-BR")
+    });
+    localStorage.setItem("redacoesEscritas",JSON.stringify(essays));
+    localStorage.removeItem("redacaoRascunho");
+  }
+
   document.getElementById("main").innerHTML=`
   <button class="back" onclick="showHome()">← Voltar ao início</button>
 
@@ -407,26 +421,177 @@ function showRedacao(){
   ${renderGroups("Redação",redacao)}
 
   <section class="panel essay" style="margin-top:22px">
-    <h2>Área de treino</h2>
-    <p>Use este espaço para rascunhar sua redação. O texto fica salvo neste dispositivo.</p>
-    <textarea id="essayText" placeholder="Comece seu rascunho aqui..."></textarea>
+    <div class="sectionhead" style="margin-top:0">
+      <div>
+        <h2>Escreva sua redação</h2>
+        <p>Crie, salve e retome quantas redações quiser.</p>
+      </div>
+    </div>
+
+    <div class="field" style="margin:18px 0 12px">
+      <input id="essayTitle" type="text" placeholder="Título ou tema da redação" style="flex:1">
+    </div>
+
+    <textarea id="essayText" placeholder="Comece a escrever sua redação aqui..."></textarea>
+
     <div class="counter"><span id="wordCount">0</span> palavras</div>
+
+    <div class="field" style="margin-top:14px;flex-wrap:wrap">
+      <button class="primary" onclick="saveEssay()">Salvar redação</button>
+
+      <a class="primary"
+         href="https://www.todamateria.com.br/corretor-de-redacao/"
+         target="_blank"
+         rel="noopener"
+         style="display:inline-flex;align-items:center;text-decoration:none">
+        Corrigir minha redação ↗
+      </a>
+
+      <button class="back" onclick="newEssay()">Nova redação</button>
+    </div>
+
+    <p class="subtitle" id="essayStatus" style="margin-top:10px">
+      Suas redações ficam salvas neste dispositivo.
+    </p>
+  </section>
+
+  <section class="panel" style="margin-top:20px">
+    <div class="sectionhead" style="margin-top:0">
+      <div>
+        <h2>📁 Redações escritas</h2>
+        <p>Seu arquivo pessoal de redações.</p>
+      </div>
+      <span id="essayTotal">${essays.length} ${essays.length===1?'redação':'redações'}</span>
+    </div>
+
+    <div id="essayList">${renderEssays(essays)}</div>
   </section>`;
 
   let ta=document.getElementById("essayText");
-  ta.value=localStorage.getItem("redacaoRascunho")||"";
+  let title=document.getElementById("essayTitle");
+  let editingId=null;
 
   updateWords();
-
-  ta.oninput=()=>{
-    localStorage.setItem("redacaoRascunho",ta.value);
-    updateWords();
-  };
+  ta.oninput=updateWords;
 
   function updateWords(){
     document.getElementById("wordCount").textContent=
       ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
   }
+
+  window.saveEssay=function(){
+    let text=ta.value.trim();
+    let essayTitle=title.value.trim();
+
+    if(!text){
+      alert("Escreva sua redação antes de salvar.");
+      return;
+    }
+
+    if(!essayTitle)essayTitle="Redação sem título";
+
+    let saved=JSON.parse(localStorage.getItem("redacoesEscritas")||"[]");
+
+    if(editingId){
+      let index=saved.findIndex(x=>x.id===editingId);
+
+      if(index!==-1){
+        saved[index].title=essayTitle;
+        saved[index].text=text;
+        saved[index].updatedAt=new Date().toLocaleString("pt-BR");
+      }
+    }else{
+      saved.unshift({
+        id:Date.now().toString(),
+        title:essayTitle,
+        text,
+        createdAt:new Date().toLocaleString("pt-BR")
+      });
+    }
+
+    localStorage.setItem("redacoesEscritas",JSON.stringify(saved));
+
+    editingId=null;
+    title.value="";
+    ta.value="";
+    updateWords();
+
+    document.getElementById("essayStatus").textContent=
+      "Redação salva na pasta ‘Redações escritas’!";
+
+    document.getElementById("essayList").innerHTML=renderEssays(saved);
+
+    document.getElementById("essayTotal").textContent=
+      saved.length+" "+(saved.length===1?"redação":"redações");
+  };
+
+  window.newEssay=function(){
+    editingId=null;
+    title.value="";
+    ta.value="";
+    updateWords();
+
+    document.getElementById("essayStatus").textContent=
+      "Nova redação: seu texto anterior continua salvo na pasta.";
+
+    title.focus();
+  };
+
+  window.openEssay=function(id){
+    let saved=JSON.parse(localStorage.getItem("redacoesEscritas")||"[]");
+    let essay=saved.find(x=>x.id===id);
+
+    if(!essay)return;
+
+    editingId=id;
+    title.value=essay.title;
+    ta.value=essay.text;
+    updateWords();
+
+    document.getElementById("essayStatus").textContent=
+      "Editando uma redação já salva. Clique em ‘Salvar redação’ para atualizar.";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+
+  window.deleteEssay=function(id){
+    if(!confirm("Tem certeza de que deseja excluir esta redação?"))return;
+
+    let saved=JSON.parse(localStorage.getItem("redacoesEscritas")||"[]")
+      .filter(x=>x.id!==id);
+
+    localStorage.setItem("redacoesEscritas",JSON.stringify(saved));
+
+    document.getElementById("essayList").innerHTML=renderEssays(saved);
+
+    document.getElementById("essayTotal").textContent=
+      saved.length+" "+(saved.length===1?"redação":"redações");
+
+    if(editingId===id)newEssay();
+  };
+}
+
+function renderEssays(essays){
+  if(!essays.length){
+    return '<p class="empty">Você ainda não salvou nenhuma redação. Quando salvar, ela aparecerá aqui.</p>';
+  }
+
+  return essays.map(x=>`
+    <div class="saved" style="align-items:center;gap:14px">
+      <span style="min-width:0;flex:1">
+        <b>${escapeHtml(x.title||"Redação sem título")}</b><br>
+        <small>${escapeHtml(x.updatedAt||x.createdAt||"")}</small>
+      </span>
+
+      <button class="primary" onclick="openEssay('${escapeAttr(x.id)}')">
+        Abrir
+      </button>
+
+      <button class="delete" onclick="deleteEssay('${escapeAttr(x.id)}')">
+        Excluir
+      </button>
+    </div>
+  `).join("");
 }
 
 function showSimulados(){
@@ -435,60 +600,25 @@ function showSimulados(){
   document.getElementById("main").innerHTML=`
   <button class="back" onclick="showHome()">← Voltar ao início</button>
 
-  <div class="eyebrow">TREINO E AVALIAÇÃO</div>
-  <h1>Simulados</h1>
-  <p class="subtitle">Salve os endereços dos simulados que você deseja fazer.</p>
+  <div class="subject-head" style="--accent:#F28C28">
+    <div class="eyebrow">TREINO E AVALIAÇÃO</div>
+    <h1>▤ Simulados</h1>
+    <p class="subtitle">Pratique com provas e questões no formato do ENEM.</p>
+  </div>
 
-  <section class="panel" style="margin-top:24px">
-    <h2>Adicionar simulado</h2>
-    <p>Cole o link completo do simulado. Exemplo: https://site.com/simulado</p>
+  <section class="panel" style="margin-top:24px;text-align:center;padding:34px 24px">
+    <div style="font-size:42px;margin-bottom:12px">📝</div>
+    <h2>Prepare-se para o ENEM</h2>
+    <p>Encontre simulados para testar seus conhecimentos, treinar o tempo de prova e acompanhar sua preparação.</p>
 
-    <div class="field">
-      <input id="simName" placeholder="Nome do simulado">
-      <input id="simUrl" type="url" placeholder="https://..." style="flex:2">
-      <button class="primary" onclick="addLink()">Salvar</button>
-    </div>
-
-    <div id="links">${renderLinks()}</div>
+    <a class="primary"
+       href="https://www.todamateria.com.br/enem/simulados/"
+       target="_blank"
+       rel="noopener"
+       style="display:inline-flex;align-items:center;text-decoration:none;margin-top:16px;padding:13px 22px;border-radius:10px">
+      Acessar simulados ↗
+    </a>
   </section>`;
-}
-
-function renderLinks(){
-  return state.links.length
-    ?state.links.map((x,i)=>`
-      <div class="saved">
-        <span>
-          <b>${escapeHtml(x.name||"Simulado")}</b><br>
-          <a href="${escapeAttr(x.url)}" target="_blank" rel="noopener">Abrir simulado ↗</a>
-        </span>
-        <button class="delete" onclick="removeLink(${i})">Excluir</button>
-      </div>
-    `).join("")
-    :'<p class="empty">Seus links salvos aparecerão aqui.</p>';
-}
-
-function addLink(){
-  let name=document.getElementById("simName").value.trim();
-  let url=document.getElementById("simUrl").value.trim();
-
-  try{
-    let u=new URL(url);
-
-    if(!["http:","https:"].includes(u.protocol))throw 0;
-
-    state.links.push({name,url:u.href});
-    save();
-    showSimulados();
-
-  }catch(e){
-    alert("Insira um endereço válido começando com https:// ou http://.");
-  }
-}
-
-function removeLink(i){
-  state.links.splice(i,1);
-  save();
-  showSimulados();
 }
 
 function escapeHtml(s){
