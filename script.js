@@ -643,7 +643,8 @@ function showPage(p){
 
 initNav();
 showHome();
-// INSTALAÇÃO DO APLICATIVO
+// INSTALAÇÃO DO APP - ANDROID
+
 let deferredPrompt;
 
 const installButton = document.getElementById("installAppBtn");
@@ -651,45 +652,31 @@ const installButton = document.getElementById("installAppBtn");
 window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredPrompt = event;
+
+    if (installButton) {
+        installButton.style.display = "flex";
+    }
 });
 
 if (installButton) {
     installButton.addEventListener("click", async () => {
 
-        // Android e navegadores compatíveis
-        if (deferredPrompt) {
-            deferredPrompt.prompt();
-
-            const { outcome } = await deferredPrompt.userChoice;
-
-            if (outcome === "accepted") {
-                installButton.textContent = "APP INSTALADO";
-            }
-
-            deferredPrompt = null;
-            return;
-        }
-
-        // iPhone e iPad
-        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-
-        if (isIOS) {
+        if (!deferredPrompt) {
             alert(
-                "Para instalar:\n\n" +
-                "1. Abra o site pelo Safari.\n" +
-                "2. Toque no botão Compartilhar.\n" +
-                "3. Escolha 'Adicionar à Tela de Início'.\n" +
-                "4. Toque em 'Adicionar'."
+                "A instalação ainda não está disponível.\n\n" +
+                "Abra o site pelo Google Chrome, aguarde carregar e tente novamente."
             );
             return;
         }
 
-        // Aplicativo já instalado
-        if (window.matchMedia("(display-mode: standalone)").matches) {
-            alert("O aplicativo já está instalado!");
-            return;
+        deferredPrompt.prompt();
+
+        const choice = await deferredPrompt.userChoice;
+
+        if (choice.outcome === "accepted") {
+            installButton.innerHTML = "✓ APP INSTALADO";
         }
 
-        alert("Para instalar, abra o menu do navegador e selecione 'Instalar aplicativo' ou 'Adicionar à tela inicial'.");
+        deferredPrompt = null;
     });
 }
