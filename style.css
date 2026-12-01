@@ -1,8 +1,8 @@
 :root {
   --bg: #F1F2F3;
-  --paper: #ffffff;
+  --paper: #FFFFFF;
   --ink: #303238;
-  --muted: #777b83;
+  --muted: #777B83;
   --line: #e9e7e3;
   --shadow: 0 8px 28px rgba(35, 38, 45, .07);
   --redacao: #C8102E;
@@ -44,7 +44,7 @@ button { cursor: pointer; }
 .navlabel {
   font-size: 10px;
   letter-spacing: 1.7px;
-  color: #9699a0;
+  color: #B5BBC2;
   font-weight: 700;
   margin: 24px 12px 9px;
 }
@@ -59,7 +59,7 @@ button { cursor: pointer; }
   padding: 11px 12px;
   border-radius: 12px;
   text-align: left;
-  color: #62666e;
+  color: #FFFFFF;
   margin: 3px 0;
   font-weight: 600;
   font-size: 13px;
