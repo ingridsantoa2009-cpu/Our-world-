@@ -16,7 +16,7 @@ button { cursor: pointer; }
 
 .sidebar {
   width: 250px;
-  background: #B5CCE5;
+  background: #263447;
   border-right: 1px solid var(--line);
   padding: 28px 18px;
   position: fixed;
