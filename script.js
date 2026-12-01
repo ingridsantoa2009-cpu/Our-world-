@@ -643,63 +643,71 @@ function showPage(p){
 
 initNav();
 showHome();
-// INSTALAÇÃO DO APP - ANDROID
+// =====================================
+// INSTALAÇÃO DO APLICATIVO
+// =====================================
 
-let deferredPrompt;
-
-const installButton = document.getElementById("installAppBtn");
-
-window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    deferredPrompt = event;
-
-    if (installButton) {
-        installButton.style.display = "flex";
-    }
-});
-
-if (installButton) {
-    installButton.addEventListener("click", async () => {
-
-        if (!deferredPrompt) {
-            alert(
-                "A instalação ainda não está disponível.\n\n" +
-                "Abra o site pelo Google Chrome, aguarde carregar e tente novamente."
-            );
-            return;
-        }
-
-        deferredPrompt.prompt();
-
-        const choice = await deferredPrompt.userChoice;
-
-        if (choice.outcome === "accepted") {
-            installButton.innerHTML = "✓ APP INSTALADO";
-        }
-
-        deferredPrompt = null;
-    });
-}
-// OCULTAR BOTÃO QUANDO O APP JÁ ESTIVER INSTALADO
+let deferredPrompt = null;
 
 const installBtn = document.getElementById("installAppBtn");
 
+// Verifica se já está instalado
 function verificarInstalacao() {
+
     const instalado =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true;
+        window.matchMedia("(display-mode: standalone)").matches;
 
     if (instalado && installBtn) {
         installBtn.style.display = "none";
     }
 }
 
-// Verifica ao abrir o aplicativo
 verificarInstalacao();
 
-// Verifica quando o Android conclui a instalação
+// Detecta quando o navegador permite instalar
+window.addEventListener("beforeinstallprompt", (event) => {
+
+    event.preventDefault();
+    deferredPrompt = event;
+
+});
+
+// Detecta quando a instalação termina
 window.addEventListener("appinstalled", () => {
+
+    deferredPrompt = null;
+
     if (installBtn) {
         installBtn.style.display = "none";
     }
+
 });
+
+// Clique no botão
+if (installBtn) {
+
+    installBtn.addEventListener("click", async () => {
+
+        if (!deferredPrompt) {
+
+            alert(
+                "A instalação ainda não está disponível. " +
+                "Aguarde o navegador reconhecer o aplicativo."
+            );
+
+            return;
+        }
+
+        deferredPrompt.prompt();
+
+        const resultado = await deferredPrompt.userChoice;
+
+        if (resultado.outcome === "accepted") {
+            installBtn.style.display = "none";
+        }
+
+        deferredPrompt = null;
+
+    });
+
+}
