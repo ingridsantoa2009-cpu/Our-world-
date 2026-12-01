@@ -1,5 +1,5 @@
 const data = {
-"Matemática":{icon:"∑",color:"#dce9df",groups:[
+"Matemática":{icon:"∑",color:"#F2C511",groups:[
 ["Fundamentos da Matemática","Sistema de Numeração Decimal","Operações Fundamentais","Números Decimais e Operações","Conjuntos Numéricos","Números Negativos e Operações com Inteiros","Critérios de Divisibilidade","Múltiplos e Divisores","MMC e MDC","Frações","Potenciação","Radiciação"],
 ["Razão, Proporção e Regra de Três","Razão","Proporção","Grandezas Diretamente e Inversamente Proporcionais","Regra de Três Simples","Regra de Três Composta","Divisão Proporcional"],
 ["Porcentagem","Conceito de Porcentagem","Cálculo de Porcentagem","Aumentos e Reduções Sucessivas","Porcentagem Reversa"],
@@ -24,7 +24,7 @@ const data = {
 ["Matemática Financeira Avançada","Juros Compostos","Taxas Equivalentes","Logaritmos Aplicados a Juros Compostos","Financiamento, Capitalização e Amortização"],
 ["Matrizes","Conceito e Classificação de Matrizes","Operações com Matrizes"]
 ]},
-"Física":{icon:"◉",color:"#e1eaf2",groups:[
+"Física":{icon:"◉",color:"#263B73",groups:[
 ["Energia e suas Transformações","Ferramental Matemático","Tipos de Energia","Transformações e Conservação de Energia","Fontes e Matrizes Energéticas","Impactos Ambientais e Contexto Energético"],
 ["Termologia I","Termometria","Calorimetria","Estados da Matéria e Gráficos Calor × Temperatura","Mudanças de Fase","Dilatação Térmica"],
 ["Cinemática I","Conceitos Fundamentais","Movimento Uniforme","Movimento Uniformemente Variado","Queda Livre e Lançamento Vertical","Análise e Interpretação de Gráficos Cinemáticos"],
@@ -47,7 +47,7 @@ const data = {
 ["Gravitação","Modelos de Universo","Lei da Gravitação Universal","Aceleração Gravitacional","Leis de Kepler","Velocidade Orbital e Satélites","Energia no Campo Gravitacional"],
 ["Física Moderna","Relatividade Restrita","Equivalência Massa-Energia","Modelo Atômico e Quantização","Efeito Fotoelétrico","Dualidade Onda-Partícula","Radioatividade","Fissão e Fusão Nuclear"]
 ]},
-"Química":{icon:"⚗",color:"#f4e5e2",groups:[
+"Química":{icon:"⚗",color:"#8B35C9",groups:[
 ["Propriedades da Matéria","Estados Físicos da Matéria","Propriedades Gerais da Matéria","Propriedades Específicas da Matéria","Substâncias Puras e Misturas","Transformações Físicas e Químicas"],
 ["Processos de Separação de Misturas","Separação de Misturas Heterogêneas","Separação de Misturas Homogêneas","Métodos Especiais","Aplicações Cotidianas"],
 ["Atomística","Modelos Atômicos","Estrutura do Átomo","Isótopos, Isóbaros e Isótonos","Distribuição Eletrônica","Íons","Alotropia"],
@@ -69,7 +69,7 @@ const data = {
 ["Química Ambiental","Chuva Ácida","Efeito Estufa e Aquecimento Global","Camada de Ozônio","Poluição da Água","Tratamento de Água e Esgoto","Lixo e Reciclagem Química"],
 ["Polímeros","Conceito de Polímero","Polímeros de Adição","Polímeros de Condensação","Borrachas","Plásticos, Fibras e Contexto Ambiental"]
 ]},
-"Biologia":{icon:"❀",color:"#e5eddf",groups:[
+"Biologia":{icon:"❀",color:"#176B3A",groups:[
 ["Fundamentos da Biologia","O que é Vida","Níveis de Organização Biológica","Introdução à Célula","Noções de Moléculas e Nutrientes","Noções de Metabolismo e Energia","Método Científico"],
 ["Citologia e Moléculas da Vida","Água e Sais Minerais","Biomoléculas Orgânicas","Organização Celular","Membrana Plasmática e Transportes Celulares","Citoplasma e Organelas","Núcleo Celular"],
 ["Metabolismo Energético","Metabolismo e ATP","Respiração Celular","Fermentação","Fotossíntese","Quimiossíntese"],
@@ -86,7 +86,7 @@ const data = {
 ["Saúde e Patologias","Microbiologia","Viroses","Bacterioses","Protozooses","Verminoses","Micoses e Ectoparasitoses","Saúde Pública"],
 ["Reprodução e Embriologia","Tipos de Reprodução","Gametogênese","Sistema Reprodutor Humano","Fecundação e Desenvolvimento Embrionário","Anexos Embrionários","Métodos Contraceptivos e ISTs"]
 ]},
-"História":{icon:"⌛",color:"#f1e9d9",groups:[
+"História":{icon:"⌛",color:"#A45A2A",groups:[
 ["Antiguidade","Mesopotâmia e Egito","Grécia Antiga","Roma Antiga"],
 ["Idade Média","Feudalismo","Igreja Medieval e Poder Religioso","Império Bizantino","Civilização Islâmica","Cruzadas","Crise do Feudalismo e Transição para a Modernidade"],
 ["Idade Moderna","Renascimento Cultural e Científico","Reforma Protestante e Contrarreforma","Absolutismo","Mercantilismo","Revolução Inglesa","Iluminismo","Independência dos EUA","Revolução Francesa","Revoluções Liberais e Nacionalismo no Século XIX","Revolução Industrial"],
@@ -106,7 +106,7 @@ const data = {
 ["Globalização e Mundo Contemporâneo","Nova Ordem Mundial","Globalização","Terrorismo e Conflitos Contemporâneos","Direitos Humanos e Movimentos Sociais Globais"],
 ["África, Ásia e Oriente Médio","Civilizações Africanas Pré-Coloniais","Cultura Africana e Influência no Brasil","Descolonização Afro-Asiática","Conflitos no Oriente Médio","Apartheid"]
 ]},
-"Geografia":{icon:"⌖",color:"#e3ecef",groups:[
+"Geografia":{icon:"⌖",color:"#8BCB45",groups:[
 ["Capitalismo e Sistemas Econômicos","Modos de Produção ao Longo da História","Capitalismo Comercial (Mercantilismo)","Capitalismo Industrial","Capitalismo Financeiro e Informacional","Socialismo e Experiências Socialistas","Subdesenvolvimento e Divisão Internacional do Trabalho"],
 ["Indústria e Industrialização","Revolução Industrial e suas Fases","Fatores Locacionais da Indústria","Tipos de Indústria","Industrialização nos Países Desenvolvidos","Industrialização nos Países Subdesenvolvidos","Industrialização Brasileira","Desconcentração Industrial e Tecnopolos"],
 ["Globalização","Conceito e Fases da Globalização","Organismos Internacionais","Blocos Econômicos","Comércio Internacional e Fluxos Financeiros","Revolução Técnico-Científico-Informacional","Globalização e Desigualdade"],
@@ -125,7 +125,7 @@ const data = {
 ["Biomas","Biomas Mundiais","Domínios Morfoclimáticos do Brasil","Amazônia","Cerrado","Mata Atlântica","Caatinga, Pantanal e Pampas"],
 ["Meio Ambiente e Fenômenos Climáticos","Aquecimento Global e Efeito Estufa","Desmatamento e Queimadas","Poluição","Camada de Ozônio e Chuva Ácida","Conferências Ambientais","Desenvolvimento Sustentável e Legislação Ambiental Brasileira","Crise Hídrica e Gestão de Recursos Naturais"]
 ]},
-"Filosofia":{icon:"☼",color:"#eee7f2",groups:[
+"Filosofia":{icon:"☼",color:"#00AFC1",groups:[
 ["Introdução à Filosofia","O que é Filosofia","A Passagem do Mito ao Logos","Mito e Religião"],
 ["Pré-Socráticos","Características Gerais","Filósofos Jônicos","Filósofos Itálicos e Eleatas","Pluralistas e Atomistas"],
 ["Sócrates e os Sofistas","Os Sofistas","Sócrates"],
@@ -144,7 +144,7 @@ const data = {
 ["Escola de Frankfurt","Contexto e Características","Adorno e Horkheimer","Walter Benjamin","Habermas"],
 ["Filosofia Contemporânea","Michel Foucault","Hannah Arendt","Zygmunt Bauman","Guy Debord","Filosofia e Temas Contemporâneos"]
 ]},
-"Sociologia":{icon:"◎",color:"#f1e8e0",groups:[
+"Sociologia":{icon:"◎",color:"#555B63",groups:[
 ["Introdução à Sociologia","O que é Sociologia","Contexto Histórico do Surgimento da Sociologia","Augusto Comte e o Positivismo","Sociologia e suas Áreas"],
 ["Émile Durkheim","Fato Social","Solidariedade Mecânica e Solidariedade Orgânica","Divisão Social do Trabalho","Anomia","O Suicídio","Consciência Coletiva"],
 ["Max Weber","Ação Social","Tipos de Dominação","Burocracia","A Ética Protestante e o Espírito do Capitalismo","Tipo Ideal","Estratificação Social em Weber"],
@@ -159,7 +159,7 @@ const data = {
 ["Sociologia Contemporânea","Pierre Bourdieu","Erving Goffman","Norbert Elias","Anthony Giddens","Zygmunt Bauman"],
 ["Temas Contemporâneos","Violência e Segurança Pública","Mídia, Comunicação e Redes Sociais","Tecnologia e Sociedade","Questão Racial Contemporânea","Questões de Gênero e Sexualidade na Contemporaneidade","Meio Ambiente e Sociedade"]
 ]},
-"Linguagens":{icon:"✦",color:"#f2e9dc",groups:[
+"Linguagens":{icon:"✦",color:"#E53945",groups:[
 ["Funções da Linguagem","Conceito de Comunicação e Elementos","Função Referencial (Denotativa)","Função Emotiva (Expressiva)","Função Conativa (Apelativa)","Função Fática","Função Metalinguística","Função Poética"],
 ["Variação Linguística","Conceito de Variação Linguística","Variação Diatópica (Regional)","Variação Diastrática (Social)","Variação Diafásica (Situacional/Estilística)","Variação Diacrônica (Histórica)","Preconceito Linguístico"],
 ["Linguagem Verbal e Não Verbal","Linguagem Verbal","Linguagem Não Verbal","Linguagem Mista (Verbal + Não Verbal)","Multimodalidade e Multissemiose"],
