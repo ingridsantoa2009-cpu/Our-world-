@@ -1,26 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#343A40"/>
 
-  <circle cx="256" cy="235" r="145" fill="#FFFFFF"/>
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
 
-  <path d="M256 105
-           L292 205
-           L400 205
-           L313 270
-           L347 375
-           L256 310
-           L165 375
-           L199 270
-           L112 205
-           L220 205 Z"
-        fill="#A9C7E8"/>
+  <!-- Fundo -->
+  <rect width="512" height="512" rx="90" fill="#202630"/>
 
-  <text x="256" y="445"
-        text-anchor="middle"
-        font-family="Arial, sans-serif"
-        font-size="49"
-        font-weight="bold"
-        fill="#FFFFFF">
-    ENEM
-  </text>
+  <!-- Sombra da estrela -->
+  <path
+    d="M256 75 L302 190 L425 198 L330 280 L365 405 L256 332 L147 405 L182 280 L87 198 L210 190 Z"
+    fill="#000000"
+    opacity=".25"
+    filter="url(#shadow)"
+  />
+
+  <!-- Estrela -->
+  <path
+    d="M256 75 L302 190 L425 198 L330 280 L365 405 L256 332 L147 405 L182 280 L87 198 L210 190 Z"
+    fill="#A9C7E8"
+  />
+
+  <!-- Estetoscópio -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="17"
+     stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Tubos superiores -->
+    <path d="M177 112
+             C125 112 119 153 126 202
+             L142 264
+             C153 310 197 337 237 319
+             C276 302 289 264 289 220
+             L289 157
+             C289 130 276 112 250 112"/>
+
+    <!-- Tubo inferior -->
+    <path d="M237 319
+             C227 375 275 384 318 354
+             L365 318"/>
+
+  </g>
+
+  <!-- Pontas do estetoscópio -->
+  <rect x="151" y="94" width="48" height="30" rx="14" fill="#FFFFFF"/>
+  <rect x="229" y="94" width="48" height="30" rx="14" fill="#FFFFFF"/>
+
+  <!-- Auscultador -->
+  <circle cx="380" cy="304" r="43" fill="#FFFFFF"/>
+  <circle cx="380" cy="304" r="31" fill="#DCE5EF"/>
+  <circle cx="380" cy="304" r="20" fill="#FFFFFF"/>
+
+  <!-- Texto -->
+  <text
+    x="256"
+    y="465"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="65"
+    font-weight="bold"
+    letter-spacing="5"
+    fill="#FFFFFF">ENEM</text>
+
 </svg>
