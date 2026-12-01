@@ -1,342 +1,515 @@
-// PERSONALIZE AQUI: troque os exemplos pelos detalhes de vocês.
-
-const CONFIG = {
-
-  placeOne: "Meu cantinho",
-
-  placeTwo: "Seu cantinho",
-
-  playlistUrl: "https://open.spotify.com/",
-
-  memories: [
-
-    {
-      image: "",
-      caption: "Um momento que guardo com carinho"
-    },
-
-    {
-      image: "",
-      caption: "Um dia especial para nós"
-    },
-
-    {
-      image: "",
-      caption: "Uma lembrança que sempre me faz sorrir"
-    },
-
-    {
-      image: "",
-      caption: "Mais um pedacinho da nossa história"
-    },
-
-    {
-      image: "",
-      caption: "Aquele instante inesquecível"
-    },
-
-    {
-      image: "",
-      caption: "Meu registro favorito"
-    }
-
-  ],
-
-  letters: [
-
-    {
-      title: "Quando sentir saudade",
-      hint: "para os dias em que a distância pesar",
-
-      text: `Meu amor,
-
-Se você abriu esta carta, queria poder estar pertinho agora.
-
-Enquanto isso não é possível, espero que estas palavras façam você se sentir um pouquinho mais acompanhado.
-
-A distância não diminui o carinho que tenho por você.
-
-Lembre-se: existe alguém aqui torcendo por você e esperando pelo próximo abraço.
-
-Com amor.`
-    },
-
-    {
-      title: "Quando precisar sorrir",
-      hint: "um lembrete das nossas pequenas alegrias",
-
-      text: `Oi, meu bem!
-
-Queria te lembrar de alguma coisa boa: gosto de dividir a vida com você, inclusive nas coisas mais simples.
-
-Espero que seu dia fique mais leve.
-
-Guarde um sorriso para quando a gente se encontrar!
-
-Com carinho.`
-    },
-
-    {
-      title: "Quando não conseguir dormir",
-      hint: "uma companhia em forma de palavras",
-
-      text: `Boa noite, meu amor.
-
-Respire, descanse e deixe o amanhã esperar um pouquinho.
-
-Mesmo longe, desejo que você tenha uma noite tranquila.
-
-Que esta carta seja um lembrete gentil de que você é muito especial para mim.
-
-Durma bem. ♡`
-    },
-
-    {
-      title: "Quando tiver um dia difícil",
-      hint: "para lembrar que você não está só",
-
-      text: `Eu sei que nem todos os dias são fáceis.
-
-Não precisa resolver tudo de uma vez.
-
-Vá com calma, respeite seu tempo e lembre-se de tudo o que você já superou.
-
-Estou na sua torcida.
-
-Um dia de cada vez. ♡`
-    },
-
-    {
-      title: "Quando quiser lembrar de nós",
-      hint: "um pequeno passeio pelas nossas memórias",
-
-      text: `Pense em uma lembrança nossa que faça você sorrir.
-
-Eu tenho várias guardadas com muito carinho.
-
-A história que estamos construindo é feita desses pequenos instantes — e ainda temos tantos pela frente.
-
-Com amor.`
-    },
-
-    {
-      title: "Quando abrir só porque sim",
-      hint: "porque você merece uma surpresa",
-
-      text: `Surpresa!
-
-Não precisava de um motivo para receber uma cartinha.
-
-Só queria deixar registrado que você é importante para mim e que fico feliz por ter você na minha vida.
-
-Um beijo cheio de carinho. ♡`
-    }
-
-  ],
-
-  futurePlans: [
-
-    "Conhecer um lugar novo de mãos dadas.",
-
-    "Ter um dia inteiro sem olhar o relógio.",
-
-    "Experimentar aquele restaurante que sempre comentamos.",
-
-    "Tirar muitas fotografias juntos.",
-
-    "Criar novas lembranças para colocar neste cantinho."
-
-  ]
-
+const data = {
+"Matemática":{icon:"∑",color:"#dce9df",groups:[
+["Fundamentos da Matemática","Sistema de Numeração Decimal","Operações Fundamentais","Números Decimais e Operações","Conjuntos Numéricos","Números Negativos e Operações com Inteiros","Critérios de Divisibilidade","Múltiplos e Divisores","MMC e MDC","Frações","Potenciação","Radiciação"],
+["Razão, Proporção e Regra de Três","Razão","Proporção","Grandezas Diretamente e Inversamente Proporcionais","Regra de Três Simples","Regra de Três Composta","Divisão Proporcional"],
+["Porcentagem","Conceito de Porcentagem","Cálculo de Porcentagem","Aumentos e Reduções Sucessivas","Porcentagem Reversa"],
+["Grandezas e Medidas","Unidades de Medida e Conversões","Notação Científica","Escalas","Vazão"],
+["Matemática Financeira Básica","Lucro, Custo e Faturamento","Juros Simples","Descontos"],
+["Estatística e Análise de Dados","Leitura e Interpretação de Tabelas","Leitura e Interpretação de Gráficos","Média Aritmética e Média Ponderada","Moda e Mediana","Desvio Padrão e Variância"],
+["Conjuntos","Conceito de Conjunto e Pertinência","Operações com Conjuntos","Diagrama de Venn","Problemas com Conjuntos"],
+["Fundamentos da Álgebra e Equações","Expressões Algébricas","Operações com Monômios e Polinômios","Produtos Notáveis","Fatoração","Equação do Primeiro Grau","Equação do Segundo Grau","Inequações do Primeiro Grau","Inequações do Segundo Grau"],
+["Sistemas de Equações","Conceito de Sistema de Equações","Métodos de Resolução de Sistemas","Problemas com Sistemas"],
+["Função do Primeiro Grau","Plano Cartesiano","Conceito de Função","Lei de Formação","Coeficiente Angular e Coeficiente Linear","Gráfico da Função do Primeiro Grau","Raiz ou Zero da Função","Estudo do Sinal"],
+["Sequências e Progressões","Sequências Numéricas","Progressão Aritmética","Sequências Lógicas","Sequência de Fibonacci","Progressão Geométrica"],
+["Função do Segundo Grau","Lei de Formação","Coeficientes e suas Interpretações","Discriminante e Raízes","Soma e Produto das Raízes","Vértice da Parábola","Gráfico da Função do Segundo Grau","Estudo do Sinal","Problemas de Máximos e Mínimos","Interação entre Função do Primeiro e do Segundo Grau"],
+["Geometria Plana","Conceitos Fundamentais","Ângulos","Polígonos","Quadriláteros e suas Propriedades","Triângulos","Triângulo Retângulo e Teorema de Pitágoras","Teorema de Tales e Semelhança de Triângulos","Circunferência e Círculo","Áreas de Figuras Planas","Composição e Decomposição de Figuras"],
+["Trigonometria","Razões Trigonométricas no Triângulo Retângulo","Ângulos Notáveis","Lei dos Senos","Lei dos Cossenos","Ciclo Trigonométrico","Relações Trigonométricas Fundamentais"],
+["Geometria Espacial","Conceitos Fundamentais","Prismas","Cubo e Paralelepípedo","Cilindro","Pirâmide","Cone","Esfera","Troncos","Sólidos de Revolução","Transferência de Volumes entre Sólidos","Projeção Ortogonal e Perspectivas 3D","Sólidos Inscritos e Circunscritos"],
+["Geometria Analítica","Plano Cartesiano","Distância entre Dois Pontos","Ponto Médio","Equação da Reta","Coeficiente Angular e Linear da Reta","Paralelismo e Perpendicularidade","Equação da Circunferência"],
+["Análise Combinatória","Princípio Fundamental da Contagem","Permutação Simples","Permutação com Repetição","Arranjo","Combinação","Permutação Circular","Problemas com Restrições"],
+["Probabilidade","Conceito de Probabilidade","Probabilidade de Evento Simples","Conectivos E/Ou","Probabilidade Complementar","Probabilidade Condicional","Probabilidade com Análise Combinatória"],
+["Função Exponencial","Equações e Inequações Exponenciais","Função Exponencial","Crescimento e Decrescimento Exponencial","Aplicações"],
+["Função Trigonométrica","Funções Seno, Cosseno e Tangente","Gráficos das Funções Trigonométricas","Equações Trigonométricas"],
+["Função Logarítmica","Logaritmo","Propriedades Operatórias dos Logaritmos","Mudança de Base","Equações e Inequações Logarítmicas","Função Logarítmica"],
+["Matemática Financeira Avançada","Juros Compostos","Taxas Equivalentes","Logaritmos Aplicados a Juros Compostos","Financiamento, Capitalização e Amortização"],
+["Matrizes","Conceito e Classificação de Matrizes","Operações com Matrizes"]
+]},
+"Física":{icon:"◉",color:"#e1eaf2",groups:[
+["Energia e suas Transformações","Ferramental Matemático","Tipos de Energia","Transformações e Conservação de Energia","Fontes e Matrizes Energéticas","Impactos Ambientais e Contexto Energético"],
+["Termologia I","Termometria","Calorimetria","Estados da Matéria e Gráficos Calor × Temperatura","Mudanças de Fase","Dilatação Térmica"],
+["Cinemática I","Conceitos Fundamentais","Movimento Uniforme","Movimento Uniformemente Variado","Queda Livre e Lançamento Vertical","Análise e Interpretação de Gráficos Cinemáticos"],
+["Ondulatória I","Conceitos Fundamentais","Classificação das Ondas","Equação Fundamental da Ondulatória","Espectro Sonoro e Eletromagnético","Fenômenos Ondulatórios"],
+["Dinâmica I","Leis de Newton","Noções Básicas de Vetores","Força Peso e Força Normal","Tração","Força de Atrito","Força Elástica","Polias","Força em Elevadores e Peso Aparente"],
+["Vetores","Conceito de Vetor e Grandezas Vetoriais vs. Escalares","Representação Gráfica de Vetores","Soma de Vetores (regra do paralelogramo, método poligonal)","Decomposição de Vetores (componentes x e y)","Vetor Resultante"],
+["Eletrostática","Carga Elétrica","Processos de Eletrização","Lei de Coulomb","Campo Elétrico","Potencial Elétrico e Diferença de Potencial","Trabalho da Força Elétrica"],
+["Eletrodinâmica I","Corrente Elétrica","Efeitos da Corrente Elétrica","Carga Total e Ampère-hora","Primeira Lei de Ohm","Leis de Kirchhoff","Circuito Elétrico Simples","Segunda Lei de Ohm","Circuitos Elétricos"],
+["Potência e Eficiência","Potência Mecânica","Potência Térmica","Potência Elétrica","Consumo de Energia Elétrica","Rendimento e Eficiência","Eficiência Energética em Contexto"],
+["Cinemática II","Cinemática Vetorial","Lançamento Horizontal e Oblíquo","Movimento Circular Uniforme","Acoplamento de Engrenagens e Polias"],
+["Termologia II","Comportamento dos Gases","Transformações Gasosas","Equação de Clapeyron","Primeira Lei da Termodinâmica","Máquinas Térmicas e a Segunda Lei da Termodinâmica"],
+["Dinâmica II","Decomposição de Forças","Plano Inclinado","Rampas e Aplicações","Dinâmica do MCU"],
+["Dinâmica III","Trabalho de uma Força","Energia Cinética e Teorema Trabalho-Energia","Energia Potencial Gravitacional","Energia Potencial Elástica","Conservação da Energia Mecânica","Quantidade de Movimento","Impulso e Teorema do Impulso","Colisões"],
+["Estática","Equilíbrio de um Ponto Material","Momento de uma Força","Equilíbrio de Corpo Extenso","Alavancas","Centro de Gravidade"],
+["Hidrostática","Conceitos Fundamentais","Princípio Fundamental da Hidrostática","Teorema de Stevin","Pressão Atmosférica","Vasos Comunicantes","Princípio de Pascal","Princípio de Arquimedes e Empuxo","Hidrodinâmica"],
+["Eletrodinâmica II","Força Eletromotriz e Resistência Interna","Equação do Gerador","Associação de Geradores","Receptores","Circuitos com Gerador e Receptor","Capacitores"],
+["Magnetismo e Eletromagnetismo","Ímãs e Campo Magnético","Campo Magnético de Correntes Elétricas","Força Magnética sobre Cargas em Movimento","Força Magnética sobre Condutores com Corrente","Indução Eletromagnética","Transformadores"],
+["Óptica","Conceitos Fundamentais","Óptica Física","Óptica da Visão","Princípios da Óptica Geométrica","Reflexão da Luz","Espelhos Esféricos","Refração da Luz","Lentes Esféricas","Instrumentos Ópticos"],
+["Ondulatória II","Ondas Estacionárias","Cordas Vibrantes","Tubos Sonoros","Acústica","Ressonância e Batimento","Movimento Harmônico Simples (MHS)","Ondas Gravitacionais"],
+["Gravitação","Modelos de Universo","Lei da Gravitação Universal","Aceleração Gravitacional","Leis de Kepler","Velocidade Orbital e Satélites","Energia no Campo Gravitacional"],
+["Física Moderna","Relatividade Restrita","Equivalência Massa-Energia","Modelo Atômico e Quantização","Efeito Fotoelétrico","Dualidade Onda-Partícula","Radioatividade","Fissão e Fusão Nuclear"]
+]},
+"Química":{icon:"⚗",color:"#f4e5e2",groups:[
+["Propriedades da Matéria","Estados Físicos da Matéria","Propriedades Gerais da Matéria","Propriedades Específicas da Matéria","Substâncias Puras e Misturas","Transformações Físicas e Químicas"],
+["Processos de Separação de Misturas","Separação de Misturas Heterogêneas","Separação de Misturas Homogêneas","Métodos Especiais","Aplicações Cotidianas"],
+["Atomística","Modelos Atômicos","Estrutura do Átomo","Isótopos, Isóbaros e Isótonos","Distribuição Eletrônica","Íons","Alotropia"],
+["Tabela Periódica e suas Propriedades","Organização da Tabela Periódica","Classificação dos Elementos","Propriedades Periódicas"],
+["Ligações Químicas, Propriedades dos Compostos e Polaridade","Ligação Iônica","Ligação Covalente","Ligação Metálica","Geometria Molecular","Polaridade de Ligações e Moléculas","Forças Intermoleculares","Propriedades dos Compostos"],
+["Reações Químicas","Leis Ponderais (Lavoisier e Proust)","Tipos de Reação","Balanceamento de Equações","Número de Oxidação (NOX)","Reações de Oxirredução","Previsão de Produtos"],
+["Química Inorgânica","Teoria Ácido-Base de Arrhenius","Óxidos","Ácidos","Bases","Sais","Teorias de Brønsted-Lowry e Lewis"],
+["Estequiometria","Mol e Número de Avogadro","Massa Molar","Cálculo de Fórmulas","Volume Molar dos Gases","Relações Estequiométricas","Reagente Limitante e em Excesso","Rendimento de Reações","Pureza de Reagentes"],
+["Radioatividade","Conceitos Fundamentais","Emissões Radioativas","Leis da Radioatividade","Meia-vida e Decaimento","Fissão e Fusão Nuclear","Aplicações"],
+["Soluções","Dispersões e Coloides","Conceito de Solução","Classificação das Soluções","Curvas de Solubilidade","Concentração Comum, Molaridade e Título","Diluição de Soluções","Mistura de Soluções"],
+["Química Orgânica I","Introdução à Química Orgânica","Cadeias Carbônicas","Funções Orgânicas Oxigenadas","Funções Orgânicas Nitrogenadas","Propriedades Físicas e Químicas dos Compostos Orgânicos","Outras Funções","Nomenclatura IUPAC","Biomoléculas"],
+["Termoquímica","Reações Exotérmicas e Endotérmicas","Entalpia e Variação de Entalpia","Gráficos de Energia","Lei de Hess","Energia de Ligação e Cálculo de ∆H","Entalpia de Formação e Combustão"],
+["Gases","Variáveis de Estado","Transformações Gasosas","Equação Geral dos Gases","Equação de Clapeyron","Misturas Gasosas"],
+["Propriedades Coligativas","Conceito Geral","Ebulioscopia","Crioscopia","Tonoscopia","Osmose e Pressão Osmótica"],
+["Cinética Química","Velocidade de Reação","Fatores que Afetam a Velocidade","Energia de Ativação","Gráficos de Perfil de Reação","Catalisadores","Lei da Velocidade"],
+["Equilíbrio Químico","Conceito de Equilíbrio Dinâmico","Constante de Equilíbrio","Princípio de Le Chatelier","Equilíbrio Iônico","pH e pOH","Hidrólise de Sais","Solução-Tampão","Produto de Solubilidade (Kps)"],
+["Eletroquímica","Reações de Oxirredução","Pilhas Eletroquímicas","Potencial de Redução e FEM da Pilha","Eletrólise","Leis de Faraday","Aplicações"],
+["Química Orgânica II","Isomeria Plana","Isomeria Espacial","Reações Orgânicas","Reações de Combustão","Sabão e Detergente"],
+["Química Ambiental","Chuva Ácida","Efeito Estufa e Aquecimento Global","Camada de Ozônio","Poluição da Água","Tratamento de Água e Esgoto","Lixo e Reciclagem Química"],
+["Polímeros","Conceito de Polímero","Polímeros de Adição","Polímeros de Condensação","Borrachas","Plásticos, Fibras e Contexto Ambiental"]
+]},
+"Biologia":{icon:"❀",color:"#e5eddf",groups:[
+["Fundamentos da Biologia","O que é Vida","Níveis de Organização Biológica","Introdução à Célula","Noções de Moléculas e Nutrientes","Noções de Metabolismo e Energia","Método Científico"],
+["Citologia e Moléculas da Vida","Água e Sais Minerais","Biomoléculas Orgânicas","Organização Celular","Membrana Plasmática e Transportes Celulares","Citoplasma e Organelas","Núcleo Celular"],
+["Metabolismo Energético","Metabolismo e ATP","Respiração Celular","Fermentação","Fotossíntese","Quimiossíntese"],
+  ["Biologia Molecular","Ácidos Nucleicos (DNA e RNA)","Replicação do DNA","Transcrição","Tradução e Código Genético","Mutações","Divisão Celular (Mitose e Meiose)"],
+["Biotecnologia","Técnicas de Biotecnologia","Transgênicos e Organismos Geneticamente Modificados","Clonagem e Células-Tronco","Terapia Gênica e Edição Genética","Bioética e Implicações Sociais"],
+["Evolução, Forma e Função dos Seres Vivos","Origem da Vida","Teorias Evolutivas","Evidências da Evolução","Mecanismos Evolutivos","Especiação e Isolamento Reprodutivo","Adaptação, Forma e Função","Evolução Humana"],
+["Ecologia","Conceitos Fundamentais","Cadeia e Teia Alimentar","Fluxo de Energia e Pirâmides Ecológicas","Ciclos Biogeoquímicos","Relações Ecológicas","Dinâmica de Populações e Comunidades","Biomas Brasileiros e Mundiais"],
+["Impactos e Problemas Ambientais","Poluição","Desmatamento e Perda de Biodiversidade","Aquecimento Global e Mudanças Climáticas","Camada de Ozônio e Chuva Ácida","Lixo, Resíduos e Saneamento","Sustentabilidade e Desenvolvimento Sustentável","Legislação Ambiental e Unidades de Conservação"],
+["Genética","Conceitos Fundamentais","Primeira Lei de Mendel","Segunda Lei de Mendel","Alelos Múltiplos e Codominância","Herança Ligada ao Sexo","Interação Gênica e Pleiotropia","Heredogramas","Genética de Populações"],
+["Fisiologia Humana","Histologia","Sistema Digestório","Sistema Respiratório","Sistema Circulatório","Sistema Excretor","Sistema Nervoso","Sistema Endócrino","Sistema Imunológico","Sistema Locomotor","Órgãos dos Sentidos"],
+["Classificação dos Seres Vivos e Taxonomia","Fundamentos da Taxonomia","Critérios de Classificação","Cladogramas e Filogenias","Domínios e Reinos"],
+["Botânica","Evolução e Classificação das Plantas","Histologia Vegetal","Morfologia Vegetal","Fisiologia Vegetal","Reprodução Vegetal"],
+["Zoologia","Vírus","Evolução e Classificação dos Animais","Invertebrados I","Invertebrados II","Vertebrados","Fisiologia Comparada"],
+["Saúde e Patologias","Microbiologia","Viroses","Bacterioses","Protozooses","Verminoses","Micoses e Ectoparasitoses","Saúde Pública"],
+["Reprodução e Embriologia","Tipos de Reprodução","Gametogênese","Sistema Reprodutor Humano","Fecundação e Desenvolvimento Embrionário","Anexos Embrionários","Métodos Contraceptivos e ISTs"]
+]},
+"História":{icon:"⌛",color:"#f1e9d9",groups:[
+["Antiguidade","Mesopotâmia e Egito","Grécia Antiga","Roma Antiga"],
+["Idade Média","Feudalismo","Igreja Medieval e Poder Religioso","Império Bizantino","Civilização Islâmica","Cruzadas","Crise do Feudalismo e Transição para a Modernidade"],
+["Idade Moderna","Renascimento Cultural e Científico","Reforma Protestante e Contrarreforma","Absolutismo","Mercantilismo","Revolução Inglesa","Iluminismo","Independência dos EUA","Revolução Francesa","Revoluções Liberais e Nacionalismo no Século XIX","Revolução Industrial"],
+["Expansão Marítima","Contexto Europeu","Povos Pré-Colombianos","Navegações Portuguesas","Navegações Espanholas","Tratado de Tordesilhas e Disputas Coloniais","Chegada ao Brasil e Primeiros Contatos"],
+["Brasil Colônia","Período Pré-Colonial","Administração Colonial","Economia Açucareira","Escravidão, Tráfico Negreiro e Resistência (quilombos)","Povos Indígenas","União Ibérica (1580–1640)","Invasões (francesas e holandesas)","Entradas e Bandeiras","Economia Mineradora e Ciclo do Ouro","Sociedade Colonial","Revoltas Coloniais","Reformas Pombalinas"],
+["Brasil Império","Contexto: Iluminismo, Revolução Francesa e Independências Americanas","Independências na América Latina","Transferência da Corte Portuguesa ao Brasil","Independência do Brasil","Primeiro Reinado (D. Pedro I, Constituição de 1824)","Período Regencial","Segundo Reinado","Guerra do Paraguai","Movimento Abolicionista e Abolição da Escravidão","Proclamação da República"],
+["República Velha","Estrutura Política","Positivismo e a República","Economia Cafeeira e Imigração","Ciclo da Borracha","Movimentos Sociais","Tenentismo","Cultura e Semana de Arte Moderna (1922)","Crise da República Velha e Revolução de 1930"],
+["Era Vargas","Revolução de 1930 e Governo Provisório","Revolução Constitucionalista de 1932","Governo Constitucional (1934–1937)","Estado Novo (1937–1945)","Trabalhismo, CLT e Populismo","Industrialização e Nacionalismo Econômico","Brasil na Segunda Guerra Mundial"],
+["Período Democrático (1945–1964)","Redemocratização de 1945 e Governo Dutra","Retorno e Segundo Governo Vargas (1951–1954)","Governo JK, Plano de Metas e Construção de Brasília","Jânio Quadros e João Goulart","Reformas de Base e Crise Política"],
+["Regime Militar","Golpe de 1964 e Contexto","Atos Institucionais (AI-1 ao AI-5)","Milagre Econômico","Repressão, Censura e Resistência","Cultura e Resistência Artística","Crise Econômica dos Anos 80","Abertura Política"],
+["Redemocratização e Nova República","Diretas Já e Eleição de Tancredo Neves","Constituição de 1988","Governo Collor e Impeachment","Plano Real e Governo FHC","Governo Lula e Políticas Sociais","Governos Recentes e Brasil Contemporâneo"],
+["Imperialismo","Revolução Industrial","Neocolonialismo e Partilha da África","Imperialismo na Ásia","Consequências e Tensões Pré-Guerra"],
+["Primeira Guerra Mundial","Causas","O Conflito","Tratado de Versalhes e Consequências"],
+["Período Entre-Guerras","Revolução Russa","Crise de 1929 e New Deal","Nazifascismo e Regimes Totalitários","Guerra Civil Espanhola"],
+["Segunda Guerra Mundial","Causas e Início do Conflito","Principais Acontecimentos e Frentes de Batalha","Holocausto","Fim da Guerra e Consequências"],
+["Guerra Fria","Mundo Bipolar (EUA × URSS)","Corrida Armamentista e Corrida Espacial","Conflitos Indiretos e Revolução Cubana","Revolução Chinesa","Queda do Muro de Berlim e Fim da URSS"],
+["Globalização e Mundo Contemporâneo","Nova Ordem Mundial","Globalização","Terrorismo e Conflitos Contemporâneos","Direitos Humanos e Movimentos Sociais Globais"],
+["África, Ásia e Oriente Médio","Civilizações Africanas Pré-Coloniais","Cultura Africana e Influência no Brasil","Descolonização Afro-Asiática","Conflitos no Oriente Médio","Apartheid"]
+]},
+"Geografia":{icon:"⌖",color:"#e3ecef",groups:[
+["Capitalismo e Sistemas Econômicos","Modos de Produção ao Longo da História","Capitalismo Comercial (Mercantilismo)","Capitalismo Industrial","Capitalismo Financeiro e Informacional","Socialismo e Experiências Socialistas","Subdesenvolvimento e Divisão Internacional do Trabalho"],
+["Indústria e Industrialização","Revolução Industrial e suas Fases","Fatores Locacionais da Indústria","Tipos de Indústria","Industrialização nos Países Desenvolvidos","Industrialização nos Países Subdesenvolvidos","Industrialização Brasileira","Desconcentração Industrial e Tecnopolos"],
+["Globalização","Conceito e Fases da Globalização","Organismos Internacionais","Blocos Econômicos","Comércio Internacional e Fluxos Financeiros","Revolução Técnico-Científico-Informacional","Globalização e Desigualdade"],
+["Urbanização","Processo de Urbanização","Urbanização nos Países Desenvolvidos","Urbanização nos Países Subdesenvolvidos","Urbanização Brasileira","Rede Urbana e Hierarquia das Cidades","Problemas Urbanos"],
+["Energia e Transportes","Matriz Energética Mundial","Fontes Não Renováveis","Fontes Renováveis","Matriz Energética Brasileira","Transportes e Logística","Transportes no Brasil"],
+["Formação Territorial do Brasil","Expansão e Configuração do Território","Regionalização do Brasil","Desigualdade Regional","A Questão da Amazônia"],
+["População e Demografia","Conceitos Demográficos","Teorias Demográficas","Transição Demográfica","Estrutura Etária e Pirâmides Etárias","Movimentos Migratórios","Migrações no Brasil","Migrações Internacionais e Refugiados"],
+["Geografia Agrária","Sistemas Agrícolas","Modernização da Agricultura","Estrutura Fundiária e Questão da Terra","Agricultura Brasileira","Reforma Agrária e Movimentos Sociais no Campo","Pecuária e Extrativismo"],
+["Desenvolvimento Humano","Indicadores Socioeconômicos","Desigualdade Social e Pobreza","Educação e Saúde como Indicadores de Desenvolvimento","Desigualdade Regional no Brasil","Questões Étnico-Raciais e de Gênero"],
+["Geopolítica e Ordem Internacional","Conceito de Estado, Nação e Território","Ordem Bipolar","Nova Ordem Mundial","Conflitos Territoriais e Étnicos Contemporâneos","Terrorismo e Fundamentalismo","Geopolítica do Brasil"],
+["Cartografia","Movimentos da Terra","Coordenadas Geográficas","Fusos Horários","Projeções Cartográficas","Escalas","Leitura e Interpretação de Mapas Temáticos","Sensoriamento Remoto e Geoprocessamento"],
+["Geologia","Estrutura Interna da Terra","Tectônica de Placas","Terremotos e Vulcanismo","Tempo Geológico","Estrutura Geológica do Brasil","Recursos Minerais e Mineração no Brasil"],
+["Relevo e Solos","Agentes Internos do Relevo","Agentes Externos do Relevo","Formas de Relevo","Relevo Brasileiro","Solos","Erosão e Degradação dos Solos no Brasil"],
+["Clima","Elementos do Clima","Fatores Climáticos","Tipos Climáticos Mundiais","Clima do Brasil","Fenômenos Climáticos"],
+["Hidrografia","Ciclo Hidrológico","Bacias Hidrográficas","Hidrografia Brasileira","Água como Recurso","Oceanos e Mares"],
+["Biomas","Biomas Mundiais","Domínios Morfoclimáticos do Brasil","Amazônia","Cerrado","Mata Atlântica","Caatinga, Pantanal e Pampas"],
+["Meio Ambiente e Fenômenos Climáticos","Aquecimento Global e Efeito Estufa","Desmatamento e Queimadas","Poluição","Camada de Ozônio e Chuva Ácida","Conferências Ambientais","Desenvolvimento Sustentável e Legislação Ambiental Brasileira","Crise Hídrica e Gestão de Recursos Naturais"]
+]},
+"Filosofia":{icon:"☼",color:"#eee7f2",groups:[
+["Introdução à Filosofia","O que é Filosofia","A Passagem do Mito ao Logos","Mito e Religião"],
+["Pré-Socráticos","Características Gerais","Filósofos Jônicos","Filósofos Itálicos e Eleatas","Pluralistas e Atomistas"],
+["Sócrates e os Sofistas","Os Sofistas","Sócrates"],
+["Platão","Teoria das Ideias (Formas)","Alegoria da Caverna","Epistemologia Platônica","Filosofia Política de Platão","Ética e Alma em Platão"],
+["Aristóteles","Metafísica","Lógica","Ética","Filosofia Política","Epistemologia, Ciência e Estética"],
+["Filosofia Helenística","Estoicismo","Epicurismo","Cinismo","Ceticismo"],
+["Filosofia Medieval (Patrística e Escolástica)","Contexto e Características","Patrística","Escolástica"],
+["Filosofia do Renascimento","Contexto e Características","Maquiavel","Pensadores do Renascimento"],
+["Racionalismo e Empirismo","Racionalismo","Empirismo","Racionalismo × Empirismo"],
+["Contratualistas (Filosofia Política Moderna)","O Contrato Social","Thomas Hobbes","John Locke","Jean-Jacques Rousseau","Montesquieu"],
+["Kant","Contexto e Projeto Filosófico","Epistemologia Kantiana","Ética Kantiana","Utilitarismo (Bentham e Mill)","Filosofia Política de Kant"],
+["Hegel e Positivismo","Contexto e Sistema Hegeliano","Dialética Hegeliana","Filosofia da História","Relação Senhor-Escravo","Positivismo (Auguste Comte)"],
+["Marx","Materialismo Histórico e Dialético","Luta de Classes","Mais-Valia e Alienação","Ideologia","Crítica ao Capitalismo e Revolução"],
+["Nietzsche","Crítica à Moral Ocidental","A Morte de Deus","Vontade de Potência e Além-do-Homem","Crítica à Racionalidade"],
+["Existencialismo","Características Gerais","Kierkegaard","Heidegger","Sartre","Simone de Beauvoir","Albert Camus"],
+["Escola de Frankfurt","Contexto e Características","Adorno e Horkheimer","Walter Benjamin","Habermas"],
+["Filosofia Contemporânea","Michel Foucault","Hannah Arendt","Zygmunt Bauman","Guy Debord","Filosofia e Temas Contemporâneos"]
+]},
+"Sociologia":{icon:"◎",color:"#f1e8e0",groups:[
+["Introdução à Sociologia","O que é Sociologia","Contexto Histórico do Surgimento da Sociologia","Augusto Comte e o Positivismo","Sociologia e suas Áreas"],
+["Émile Durkheim","Fato Social","Solidariedade Mecânica e Solidariedade Orgânica","Divisão Social do Trabalho","Anomia","O Suicídio","Consciência Coletiva"],
+["Max Weber","Ação Social","Tipos de Dominação","Burocracia","A Ética Protestante e o Espírito do Capitalismo","Tipo Ideal","Estratificação Social em Weber"],
+  ["Karl Marx","Classes Sociais e Luta de Classes","Alienação do Trabalho","Ideologia e Superestrutura","Mais-Valia e Exploração"],
+["Cultura e Identidade","Conceito de Cultura","Etnocentrismo e Relativismo Cultural","Cultura Erudita, Cultura Popular e Cultura de Massa","Indústria Cultural","Identidade e Alteridade","Patrimônio Cultural Material e Imaterial","Diversidade Cultural no Brasil"],
+["Socialização e Instituições Sociais","Conceito de Socialização","Agentes de Socialização","Instituições Sociais","Família como Instituição","Religião como Instituição Social","Escola como Instituição Social"],
+["Estratificação e Desigualdade Social","Formas de Estratificação","Desigualdade Social","Mobilidade Social","Desigualdade Racial no Brasil","Desigualdade de Gênero","Pobreza e Exclusão Social"],
+["Trabalho e Sociedade","Conceito Sociológico de Trabalho","Trabalho no Capitalismo","Fordismo e Toyotismo","Trabalho Formal e Informal","Precarização do Trabalho e Uberização","Desemprego Estrutural e Tecnológico","Trabalho Escravo Contemporâneo"],
+["Poder, Estado e Democracia","Conceito de Poder","Estado Moderno e suas Funções","Democracia","Autoritarismo e Totalitarismo","Participação Política e Cidadania","Políticas Públicas"],
+["Movimentos Sociais e Cidadania","Conceito de Movimento Social","Movimento Feminista","Movimento Negro","Movimento LGBTQIA+","Movimentos no Campo","Movimentos Ambientalistas","Novos Movimentos Sociais e Ativismo Digital"],
+["Sociologia Brasileira","Gilberto Freyre","Sérgio Buarque de Holanda","Caio Prado Júnior","Florestan Fernandes","Darcy Ribeiro"],
+["Sociologia Contemporânea","Pierre Bourdieu","Erving Goffman","Norbert Elias","Anthony Giddens","Zygmunt Bauman"],
+["Temas Contemporâneos","Violência e Segurança Pública","Mídia, Comunicação e Redes Sociais","Tecnologia e Sociedade","Questão Racial Contemporânea","Questões de Gênero e Sexualidade na Contemporaneidade","Meio Ambiente e Sociedade"]
+]},
+"Linguagens":{icon:"✦",color:"#f2e9dc",groups:[
+["Funções da Linguagem","Conceito de Comunicação e Elementos","Função Referencial (Denotativa)","Função Emotiva (Expressiva)","Função Conativa (Apelativa)","Função Fática","Função Metalinguística","Função Poética"],
+["Variação Linguística","Conceito de Variação Linguística","Variação Diatópica (Regional)","Variação Diastrática (Social)","Variação Diafásica (Situacional/Estilística)","Variação Diacrônica (Histórica)","Preconceito Linguístico"],
+["Linguagem Verbal e Não Verbal","Linguagem Verbal","Linguagem Não Verbal","Linguagem Mista (Verbal + Não Verbal)","Multimodalidade e Multissemiose"],
+["Tipologia Textual","Texto Narrativo","Texto Descritivo","Texto Dissertativo-Argumentativo","Texto Expositivo","Texto Injuntivo (Instrucional)"],
+["Gêneros Textuais","Conceito de Gênero Textual","Gêneros Jornalísticos","Gêneros Literários","Gêneros Digitais e Contemporâneos","Gêneros do Cotidiano e Institucionais"],
+["Progressão Temática e Organização Textual","Progressão Temática","Paragrafação e Estrutura Textual","Operadores Argumentativos"],
+["Mecanismos de Coesão e Coerência","Coesão Textual","Coerência Textual","Referenciação e Anáfora","Pressupostos e Implícitos"],
+["Intertextualidade","Conceito de Intertextualidade","Tipos de Intertextualidade","Intertextualidade no ENEM"],
+["Semântica e Construção de Sentido","Denotação e Conotação","Polissemia e Ambiguidade","Relações Semânticas","Sentido e Contexto","Efeitos de Sentido de Recursos Morfossintáticos"],
+["Figuras de Linguagem","Figuras de Palavra (Tropos)","Figuras de Pensamento","Figuras de Sintaxe (Construção)","Figuras de Som (Harmonia)"],
+["Texto Poético, Expressividade e Lirismo","Estrutura do Texto Poético","Eu Lírico","Recursos Expressivos na Poesia","Leitura e Interpretação de Poemas no ENEM"],
+["Campanhas Publicitárias, Anúncios e Influência","Linguagem Publicitária","Estratégias de Persuasão","Campanhas Sociais e de Saúde Pública","Propaganda × Publicidade"],
+["Crítica Social, Cultural e Artística","Charge, Cartum e Tirinha","Crônica como Crítica Social","Manifestações Artísticas e Culturais","Leitura Crítica de Textos Midiáticos","Linguagem Corporal e Práticas Culturais do Corpo"],
+["Patrimônio Cultural e Memória","Patrimônio Material e Imaterial","Memória Coletiva e Identidade","Políticas de Preservação"],
+["Literatura","Trovadorismo","Humanismo","Classicismo","Quinhentismo","Barroco","Arcadismo","Romantismo","Realismo","Naturalismo","Parnasianismo","Simbolismo","Pré-Modernismo","Modernismo"]
+]}
 };
 
+const redacao=[
+["Princípios Gerais da Redação ENEM","Mentoria: Como Dominar a Redação ENEM","Tipologia Textual: Dissertativo-Argumentativo","Texto Argumentativo × Texto Expositivo","Estrutura da Redação ENEM","Estrutura dos Parágrafos","Linguagem da Redação ENEM","As 5 Competências da Redação ENEM","Princípio da Progressão Textual Coerente e Coesa","Eixos Temáticos da Redação ENEM","Motivos de Nota Zero","Como Usar os Textos Motivadores"],
+["Procedimentos Pré-Textuais","Compreensão Profunda da Frase Temática","Problematização do Tema","Brainstorm e Recrutamento de Ideias","Montagem do Esqueleto da Redação","Identificação do Problema e Seleção dos Argumentos","Argumentos Versáteis"],
+["Introdução Perfeita","Estrutura Profunda da Introdução","Estratégias de Contextualização","Contextualização com Repertórios Socioculturais","Contextualização com Panorama Positivo","Contextualização com Panorama Negativo","Contextualização com Repertórios Históricos","Contextualização com Áreas do Conhecimento","Contextualização com Alusão Literária","Contextualização com Dados Estatísticos","Apresentação do Tema Problematizado","Apresentação da Tese com Dois Argumentos","Marcadores de Opinião","Encaminhamentos Argumentativos Eficientes","Conectivos Elegantes e Eficientes para a Introdução"],
+["Desenvolvimento Perfeito","Objetivo dos Parágrafos de Desenvolvimento","Estrutura do Desenvolvimento: Tópico-Frasal, Fundamentação, Conexão e Encerramento","A Lógica do Tópico-Frasal","Estratégias para o Tópico-Frasal","Fundamentação e Conexão","Estratégias de Fundamentação e de Conexão","Perguntas Estratégicas de Investigação do Problema","Articulação de Repertórios no Desenvolvimento","Encerramento do Desenvolvimento","Conectivos Elegantes e Eficientes para o Desenvolvimento"],
+["Conclusão Perfeita","Princípios da Conclusão Perfeita","O Tópico-Frasal Conclusivo","Os 5 Elementos da Proposta de Intervenção","Elemento 1: Agente","Elemento 2: Ação","Elemento 3: Meio/Modo","Elemento 4: Finalidade","Elemento 5: Detalhamento","Estratégias para a Proposta de Intervenção","Estratégias de Seleção dos Agentes","Conclusão Responsabilizando o Estado","Conclusão Responsabilizando a Mídia","Conclusão Responsabilizando a Escola","Conclusão Responsabilizando a Sociedade","Conectivos Elegantes para a Conclusão"],
+["Repertórios Socioculturais","O que é Repertório Sociocultural","Critérios de Qualidade do Repertório","Tipos de Repertório","Como Construir um Banco de Repertórios","Como Integrar o Repertório ao Texto"],
+["Processos Pós-Textuais","Revisão do Conteúdo","Revisão da Forma","Reescrita e Aprimoramento"],
+["Domínio da Norma Culta (Competência 1)","Concordância Verbal e Nominal","Regência Verbal e Nominal","Crase","Pontuação","Ortografia e Acentuação","Uso Adequado de Pronomes","Paralelismo Sintático e Semântico"]
+];
 
-// GALERIA DE FOTOGRAFIAS
+const keys=Object.keys(data), storeKey="plataformaMedicinaEnem_v1";
+let state=JSON.parse(localStorage.getItem(storeKey)||'{"checks":{},"links":[]}');
 
-const memoryGrid = document.getElementById("memoryGrid");
+function save(){
+  localStorage.setItem(storeKey,JSON.stringify(state));
+}
 
-CONFIG.memories.forEach((memory, index) => {
+function allItems(){
+  let n=0,d=0;
+  Object.entries(data).forEach(([s,o])=>o.groups.forEach((g,i)=>g.slice(1).forEach((_,j)=>{
+    n++;
+    if(state.checks[s+"|"+i+"|"+j])d++;
+  })));
+  redacao.forEach((g,i)=>g.slice(1).forEach((_,j)=>{
+    n++;
+    if(state.checks["Redação|"+i+"|"+j])d++;
+  }));
+  return {n,d};
+}
 
-  const card = document.createElement("article");
+function subjectStats(s){
+  let n=0,d=0;
+  data[s].groups.forEach((g,i)=>g.slice(1).forEach((_,j)=>{
+    n++;
+    if(state.checks[s+"|"+i+"|"+j])d++;
+  }));
+  return {n,d,p:n?Math.round(d/n*100):0};
+}
 
-  card.className = "memory-card";
+function totalStats(){
+  let a=allItems();
+  return {...a,p:a.n?Math.round(a.d/a.n*100):0};
+}
 
-  card.style.setProperty(
-    "--tilt",
-    `${[-1.5, 1, -0.5, 1.4, -1, .7][index % 6]}deg`
-  );
+function setActive(page){
+  document.querySelectorAll(".navbtn").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page||b.dataset.subject===page);
+  });
+}
 
-  const photo = document.createElement("div");
+function initNav(){
+  let nav=document.getElementById("subjectNav");
+  nav.innerHTML=keys.map(s=>
+    `<button class="navbtn" data-subject="${s}">
+      <span class="ico">${data[s].icon}</span>${s}
+    </button>`
+  ).join("");
 
-  photo.className = "memory-photo";
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    b.onclick=()=>showPage(b.dataset.page);
+  });
 
-  if (memory.image) {
+  document.querySelectorAll("[data-subject]").forEach(b=>{
+    b.onclick=()=>showSubject(b.dataset.subject);
+  });
+}
 
-    const img = document.createElement("img");
+function showHome(){
+  setActive("home");
+  let t=totalStats();
 
-    img.src = memory.image;
+  document.getElementById("main").innerHTML=`
+  <div class="topline">
+    <div class="eyebrow">PLANEJAMENTO DE ESTUDOS</div>
+    <div class="date" id="today"></div>
+  </div>
 
-    img.alt = memory.caption;
+  <h1>Um passo de cada vez.</h1>
+  <p class="subtitle">Organize seus estudos, acompanhe seu progresso e mantenha o foco no seu objetivo.</p>
 
-    img.onerror = () => {
-      photo.innerHTML = "FOTO AQUI ♡";
-    };
+  <section class="hero">
+    <h2>Seu futuro começa no que você faz hoje.</h2>
+    <p>Marque cada tópico assim que concluir seus estudos. Seu progresso fica salvo neste dispositivo automaticamente.</p>
+  </section>
 
-    photo.appendChild(img);
+  <div class="stats">
+    <div class="stat"><small>Tópicos concluídos</small><strong>${t.d}</strong></div>
+    <div class="stat"><small>Total de tópicos</small><strong>${t.n}</strong></div>
+    <div class="stat"><small>Progresso geral</small><strong>${t.p}%</strong></div>
+  </div>
 
-  } else {
+  <div class="sectionhead">
+    <h2>Suas matérias</h2>
+    <span>Selecione uma área para abrir o checklist</span>
+  </div>
 
-    photo.textContent = "FOTO AQUI ♡";
+  <div class="subject-grid">
+    ${keys.map(s=>{
+      let a=subjectStats(s);
+      return `<article class="subject-card" style="--accent:${data[s].color}" onclick="showSubject('${s}')">
+        <div class="emoji">${data[s].icon}</div>
+        <h3>${s}</h3>
+        <p>${a.d} de ${a.n} tópicos concluídos</p>
+        <div class="bar"><i style="width:${a.p}%"></i></div>
+        <div class="progressline"><span>Progresso</span><b>${a.p}%</b></div>
+      </article>`;
+    }).join("")}
+  </div>
 
+  <div class="sectionhead"><h2>Prática e escrita</h2></div>
+
+  <div class="subject-grid">
+    <article class="subject-card" style="--accent:#eadff0" onclick="showPage('redacao')">
+      <div class="emoji">✎</div>
+      <h3>Redação</h3>
+      <p>Checklist de escrita e competências</p>
+    </article>
+
+    <article class="subject-card" style="--accent:#e3eaf1" onclick="showPage('simulados')">
+      <div class="emoji">▤</div>
+      <h3>Simulados</h3>
+      <p>Guarde links para suas provas</p>
+    </article>
+  </div>`;
+
+  document.getElementById("today").textContent=new Date().toLocaleDateString("pt-BR",{
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+function renderGroups(name,groups){
+  return groups.map((g,i)=>{
+    let done=0;
+    g.slice(1).forEach((_,j)=>{
+      if(state.checks[name+"|"+i+"|"+j])done++;
+    });
+
+    return `<section class="group">
+      <div class="group-title" onclick="toggleGroup(this)">
+        <div>
+          <h3>${g[0]}</h3>
+          <small>${done}/${g.length-1} concluídos</small>
+        </div>
+        <small>⌄</small>
+      </div>
+
+      <div class="items">
+        ${g.slice(1).map((item,j)=>{
+          let id=name+"|"+i+"|"+j;
+          let checked=!!state.checks[id];
+
+          return `<label class="item ${checked?'done':''}">
+            <input type="checkbox" ${checked?'checked':''} onchange="markItem('${id.replace(/'/g,"\\'")}',this)">
+            <span>${item}</span>
+          </label>`;
+        }).join("")}
+      </div>
+    </section>`;
+  }).join("");
+}
+
+function showSubject(s){
+  setActive(s);
+  let a=subjectStats(s);
+
+  document.getElementById("main").innerHTML=`
+  <button class="back" onclick="showHome()">← Voltar ao início</button>
+
+  <div class="subject-head" style="--tint:${data[s].color}">
+    <div class="eyebrow">CHECKLIST DE ESTUDOS</div>
+    <h1>${data[s].icon} ${s}</h1>
+    <p class="subtitle">${a.d} de ${a.n} tópicos concluídos · ${a.p}% completo</p>
+    <div class="bar" style="margin-top:18px">
+      <i style="width:${a.p}%"></i>
+    </div>
+  </div>
+
+  ${renderGroups(s,data[s].groups)}`;
+}
+
+function markItem(id,el){
+  state.checks[id]=el.checked;
+  save();
+
+  el.closest(".item").classList.toggle("done",el.checked);
+
+  let page=id.split("|")[0];
+
+  if(page==="Redação"){
+    showPage("redacao");
+  }else{
+    showSubject(page);
   }
-
-  const caption = document.createElement("p");
-
-  caption.className = "memory-caption";
-
-  caption.textContent = memory.caption;
-
-  card.append(photo, caption);
-
-  memoryGrid.appendChild(card);
-
-});
-
-
-// CARTAS INTERATIVAS
-
-const letterGrid = document.getElementById("letterGrid");
-
-const modal = document.getElementById("letterModal");
-
-CONFIG.letters.forEach(letter => {
-
-  const button = document.createElement("button");
-
-  button.className = "letter-card";
-
-  button.type = "button";
-
-  button.innerHTML = '<span class="letter-icon">💌</span>';
-
-  const title = document.createElement("strong");
-
-  title.textContent = letter.title;
-
-  const hint = document.createElement("small");
-
-  hint.textContent = letter.hint;
-
-  button.append(title, hint);
-
-  button.addEventListener("click", () => {
-
-    document.getElementById("modalTitle").textContent = letter.title;
-
-    document.getElementById("modalText").textContent = letter.text;
-
-    modal.classList.add("open");
-
-    modal.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-  });
-
-  letterGrid.appendChild(button);
-
-});
-
-
-// FECHAR CARTAS
-
-function closeModal() {
-
-  modal.classList.remove("open");
-
-  modal.setAttribute("aria-hidden", "true");
-
-  document.body.style.overflow = "";
-
 }
 
-modal.querySelectorAll("[data-close]").forEach(el => {
-
-  el.addEventListener("click", closeModal);
-
-});
-
-document.addEventListener("keydown", event => {
-
-  if (event.key === "Escape") closeModal();
-
-});
-
-
-// DISTÂNCIA E PLAYLIST
-
-document.getElementById("placeOne").textContent = CONFIG.placeOne;
-
-document.getElementById("placeTwo").textContent = CONFIG.placeTwo;
-
-document.getElementById("playlistLink").href = CONFIG.playlistUrl;
-
-
-// LISTA DE SONHOS
-
-document.getElementById("futureList").innerHTML = CONFIG.futurePlans.map(item =>
-
-  `<div class="future-item"><span>✧</span>${escapeHtml(item)}</div>`
-
-).join("");
-
-
-// PROTEÇÃO DOS TEXTOS INSERIDOS NO HTML
-
-function escapeHtml(value) {
-
-  return String(value).replace(/[&<>"']/g, char => ({
-
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-
-  }[char]));
-
+function toggleGroup(el){
+  let items=el.nextElementSibling;
+  items.style.display=items.style.display==="none"?"grid":"none";
 }
 
+function showRedacao(){
+  setActive("redacao");
 
-// MENU PARA CELULAR
+  let n=redacao.reduce((a,g)=>a+g.length-1,0);
+  let d=0;
 
-const menuToggle = document.getElementById("menuToggle");
+  redacao.forEach((g,i)=>g.slice(1).forEach((_,j)=>{
+    if(state.checks["Redação|"+i+"|"+j])d++;
+  }));
 
-const navLinks = document.getElementById("navLinks");
+  document.getElementById("main").innerHTML=`
+  <button class="back" onclick="showHome()">← Voltar ao início</button>
 
-menuToggle.addEventListener("click", () => {
+  <div class="subject-head" style="--tint:#eee5f1">
+    <div class="eyebrow">PRÁTICA DE ESCRITA</div>
+    <h1>✎ Redação</h1>
+    <p class="subtitle">${d} de ${n} tópicos concluídos · ${Math.round(d/n*100)}%</p>
+    <div class="bar" style="margin-top:18px">
+      <i style="width:${d/n*100}%"></i>
+    </div>
+  </div>
 
-  const isOpen = navLinks.classList.toggle("open");
+  ${renderGroups("Redação",redacao)}
 
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  <section class="panel essay" style="margin-top:22px">
+    <h2>Área de treino</h2>
+    <p>Use este espaço para rascunhar sua redação. O texto fica salvo neste dispositivo.</p>
+    <textarea id="essayText" placeholder="Comece seu rascunho aqui..."></textarea>
+    <div class="counter"><span id="wordCount">0</span> palavras</div>
+  </section>`;
 
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Fechar menu" : "Abrir menu"
-  );
+  let ta=document.getElementById("essayText");
+  ta.value=localStorage.getItem("redacaoRascunho")||"";
 
-});
+  updateWords();
 
-navLinks.querySelectorAll("a").forEach(link => {
+  ta.oninput=()=>{
+    localStorage.setItem("redacaoRascunho",ta.value);
+    updateWords();
+  };
 
-  link.addEventListener("click", () => {
+  function updateWords(){
+    document.getElementById("wordCount").textContent=
+      ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+  }
+}
 
-    navLinks.classList.remove("open");
+function showSimulados(){
+  setActive("simulados");
 
-    menuToggle.setAttribute("aria-expanded", "false");
+  document.getElementById("main").innerHTML=`
+  <button class="back" onclick="showHome()">← Voltar ao início</button>
 
-    menuToggle.setAttribute("aria-label", "Abrir menu");
+  <div class="eyebrow">TREINO E AVALIAÇÃO</div>
+  <h1>Simulados</h1>
+  <p class="subtitle">Salve os endereços dos simulados que você deseja fazer.</p>
 
-  });
+  <section class="panel" style="margin-top:24px">
+    <h2>Adicionar simulado</h2>
+    <p>Cole o link completo do simulado. Exemplo: https://site.com/simulado</p>
 
-});
+    <div class="field">
+      <input id="simName" placeholder="Nome do simulado">
+      <input id="simUrl" type="url" placeholder="https://..." style="flex:2">
+      <button class="primary" onclick="addLink()">Salvar</button>
+    </div>
+
+    <div id="links">${renderLinks()}</div>
+  </section>`;
+}
+
+function renderLinks(){
+  return state.links.length
+    ?state.links.map((x,i)=>`
+      <div class="saved">
+        <span>
+          <b>${escapeHtml(x.name||"Simulado")}</b><br>
+          <a href="${escapeAttr(x.url)}" target="_blank" rel="noopener">Abrir simulado ↗</a>
+        </span>
+        <button class="delete" onclick="removeLink(${i})">Excluir</button>
+      </div>
+    `).join("")
+    :'<p class="empty">Seus links salvos aparecerão aqui.</p>';
+}
+
+function addLink(){
+  let name=document.getElementById("simName").value.trim();
+  let url=document.getElementById("simUrl").value.trim();
+
+  try{
+    let u=new URL(url);
+
+    if(!["http:","https:"].includes(u.protocol))throw 0;
+
+    state.links.push({name,url:u.href});
+    save();
+    showSimulados();
+
+  }catch(e){
+    alert("Insira um endereço válido começando com https:// ou http://.");
+  }
+}
+
+function removeLink(i){
+  state.links.splice(i,1);
+  save();
+  showSimulados();
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function escapeAttr(s){
+  return escapeHtml(s);
+}
+
+function showPage(p){
+  if(p==="home")showHome();
+  else if(p==="redacao")showRedacao();
+  else if(p==="simulados")showSimulados();
+}
+
+initNav();
+showHome();
