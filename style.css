@@ -66,12 +66,15 @@ button { cursor: pointer; }
   transition: background .18s ease, color .18s ease;
 }
 
-.navbtn:hover { background: #f2f1ef; }
+.navbtn:hover {
+  background: #505861;
+  color: #FFFFFF;
+}
 
 .navbtn.active {
-  background: color-mix(in srgb, var(--subject-color, #555) 17%, white);
-  color: var(--subject-color, #38383d);
-  box-shadow: inset 4px 0 0 var(--subject-color, #777);
+  background: #505861;
+  color: #FFFFFF;
+  box-shadow: inset 4px 0 0 var(--subject-color, #FFFFFF);
 }
 
 .navbtn .ico { width: 20px; text-align: center; font-size: 16px; }
