@@ -291,13 +291,13 @@ function showHome(){
   <div class="sectionhead"><h2>Prática e escrita</h2></div>
 
   <div class="subject-grid">
-    <article class="subject-card" style="--accent:#eadff0" onclick="showPage('redacao')">
+    <article class="subject-card" style="--accent:#C8102E" onclick="showPage('redacao')">
       <div class="emoji">✎</div>
       <h3>Redação</h3>
       <p>Checklist de escrita e competências</p>
     </article>
 
-    <article class="subject-card" style="--accent:#e3eaf1" onclick="showPage('simulados')">
+    <article class="subject-card" style="--accent:#F28C28" onclick="showPage('simulados')">
       <div class="emoji">▤</div>
       <h3>Simulados</h3>
       <p>Guarde links para suas provas</p>
@@ -350,7 +350,7 @@ function showSubject(s){
   document.getElementById("main").innerHTML=`
   <button class="back" onclick="showHome()">← Voltar ao início</button>
 
-  <div class="subject-head" style="--tint:${data[s].color}">
+  <div class="subject-head" style="--accent:${data[s].color}">
     <div class="eyebrow">CHECKLIST DE ESTUDOS</div>
     <h1>${data[s].icon} ${s}</h1>
     <p class="subtitle">${a.d} de ${a.n} tópicos concluídos · ${a.p}% completo</p>
@@ -395,7 +395,7 @@ function showRedacao(){
   document.getElementById("main").innerHTML=`
   <button class="back" onclick="showHome()">← Voltar ao início</button>
 
-  <div class="subject-head" style="--tint:#eee5f1">
+  <div class="subject-head" style="--accent:#C8102E">
     <div class="eyebrow">PRÁTICA DE ESCRITA</div>
     <h1>✎ Redação</h1>
     <p class="subtitle">${d} de ${n} tópicos concluídos · ${Math.round(d/n*100)}%</p>
