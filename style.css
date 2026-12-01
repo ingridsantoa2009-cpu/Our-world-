@@ -793,3 +793,9 @@ h1 {
   }
 
 }
+@media (max-width: 650px) {
+  .hero:after {
+    content: "";
+    display: none;
+  }
+}
