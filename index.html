@@ -1,253 +1,66 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
-  <meta name="description" content="Um pequeno lugar na internet feito especialmente para nós.">
-  <title>Our Little World ♡</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>plataforma medicina ENEM</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <div class="grain" aria-hidden="true"></div>
+    <div class="app">
 
-  <header class="topbar">
-    <a class="brand" href="#inicio">our little world <span>✿</span></a>
+        <aside class="sidebar">
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+            <div class="brand-area">
+                <div class="brand">
+                    plataforma <span>medicina</span>
+                    <br>
+                    ENEM
+                </div>
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#memorias">Memórias</a>
-      <a href="#cartas">Cartas</a>
-      <a href="#distancia">Nossa distância</a>
-      <a href="#trilha">Nossa trilha</a>
-      <a href="#um-dia">Um dia</a>
-    </nav>
-  </header>
+                <p class="tagline">Seu caminho até a aprovação.</p>
+            </div>
 
-  <main>
+            <div class="navlabel">MENU PRINCIPAL</div>
 
-    <section class="hero" id="inicio">
+            <button class="navbtn active" data-page="home">
+                <span class="ico">⌂</span>
+                Início
+            </button>
 
-      <div class="floating-sticker sticker-spider">🕷️</div>
-      <div class="floating-sticker sticker-ball">🏐</div>
-      <div class="floating-sticker sticker-heart">💗</div>
-      <div class="floating-sticker sticker-bat">🦇</div>
-      <div class="floating-sticker sticker-star">⭐</div>
+            <div class="navlabel">ÁREAS DE ESTUDO</div>
 
-      <div class="hero-stars">✦　·　✧　　　✦　　　　·　✧</div>
+            <div id="subjectNav"></div>
 
-      <p class="eyebrow">UM UNIVERSO INTEIRINHO PARA NÓS</p>
+            <div class="navlabel">PRÁTICA</div>
 
-      <h1>WELCOME TO<br><span>OUR LITTLE</span><br><em>UNIVERSE!</em></h1>
+            <button class="navbtn" data-page="redacao">
+                <span class="ico">✎</span>
+                Redação
+            </button>
 
-      <p class="hero-subtitle">
-        Mesmo em lugares diferentes, existe um cantinho onde sempre nos encontramos.
-      </p>
+            <button class="navbtn" data-page="simulados">
+                <span class="ico">▤</span>
+                Simulados
+            </button>
 
-      <a class="primary-button" href="#memorias">
-        Entrar no nosso universo <span>♡ ↓</span>
-      </a>
+        </aside>
 
-      <div class="hero-note">feito com carinho, especialmente para você ♡</div>
+        <main class="main" id="main"></main>
 
-      <div class="moon">☾</div>
+    </div>
 
-      <div class="hero-bottom-decor">❤️ 🦸🏻‍♂️ ⚽ ✨ 🏐 🦇</div>
-
-    </section>
-
-    <section class="intro section-wrap">
-
-      <p class="section-kicker">PARA VOCÊ</p>
-
-      <h2>Nosso próprio mundinho<br>no meio de tantos outros.</h2>
-
-      <p class="intro-copy">
-        Este pequeno espaço guarda um pouco daquilo que é nosso:
-        lembranças, palavras, músicas e todos os futuros que ainda queremos viver.
-      </p>
-
-      <div class="ornament">✧　♡　✧</div>
-
-      <div class="intro-stickers">
-        <span>💌</span>
-        <span>⭐</span>
-        <span>🕸️</span>
-        <span>🏐</span>
-        <span>❤️🖤</span>
-      </div>
-
-    </section>
-
-    <section class="section-wrap" id="memorias">
-
-      <div class="section-heading">
-
-        <p class="section-kicker">CAPÍTULO I · NOSSO ÁLBUM</p>
-
-        <h2>Nossas pequenas memórias 📸</h2>
-
-        <p>Momentos que merecem ficar guardados.</p>
-
-      </div>
-
-      <div class="memory-grid" id="memoryGrid"></div>
-
-    </section>
-
-    <section class="letters-section" id="cartas">
-
-      <div class="section-wrap">
-
-        <div class="section-heading">
-
-          <p class="section-kicker">CAPÍTULO II · ABRA COM CARINHO</p>
-
-          <h2>Abra quando... 💌</h2>
-
-          <p>Cartinhas para alguns daqueles momentos em que eu queria estar aí.</p>
-
-        </div>
-
-        <div class="letter-grid" id="letterGrid"></div>
-
-      </div>
-
-    </section>
-
-    <section class="section-wrap distance-section" id="distancia">
-
-      <p class="section-kicker">CAPÍTULO III · DOIS LUGARES, UM CÉU</p>
-
-      <h2>Entre aqui e aí 🌎</h2>
-
-      <p class="distance-quote">“Different places, same sky.”</p>
-
-      <div class="distance-card">
-
-        <div class="place">
-          <span class="pin">✦</span>
-          <strong id="placeOne">Meu cantinho</strong>
-          <small>onde estou</small>
-        </div>
-
-        <div class="distance-line">
-          <span>♡</span>
-        </div>
-
-        <div class="place">
-          <span class="pin">✦</span>
-          <strong id="placeTwo">Seu cantinho</strong>
-          <small>onde você está</small>
-        </div>
-
-      </div>
-
-      <p class="distance-footnote">
-        Há quilômetros entre nós, mas você continua fazendo parte dos meus dias.
-      </p>
-
-    </section>
-
-    <section class="music-section" id="trilha">
-
-      <div class="section-wrap music-inner">
-
-        <p class="section-kicker">CAPÍTULO IV · APERTE O PLAY</p>
-
-        <h2>A trilha sonora de nós 🎧</h2>
-
-        <p>Algumas músicas parecem guardar pedacinhos da nossa história.</p>
-
-        <div class="music-card">
-
-          <div class="music-disc">♫</div>
-
-          <div>
-            <strong>Nossa playlist</strong>
-            <span>Uma coleção de músicas que me lembram você.</span>
-          </div>
-
-          <a class="text-link" id="playlistLink" href="#" target="_blank" rel="noopener">
-            Ouvir ↗
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <section class="section-wrap future-section" id="um-dia">
-
-      <p class="section-kicker">CAPÍTULO V · NOSSA LISTA DE SONHOS</p>
-
-      <h2>Um dia, tudo isso será lembrança. ✨</h2>
-
-      <p class="future-intro">
-        E teremos tantas histórias para contar sobre tudo o que hoje esperamos.
-      </p>
-
-      <div class="future-list" id="futureList"></div>
-
-    </section>
-
-    <section class="closing">
-
-      <div class="closing-stars">✧　·　✦　·　✧</div>
-
-      <p class="section-kicker">ATÉ O NOSSO PRÓXIMO ENCONTRO</p>
-
-      <h2>Por enquanto,<br><em>fica aqui meu carinho.</em></h2>
-
-      <p>
-        Quando sentir saudade, este lugar estará aqui para te lembrar de nós.
-      </p>
-
-      <div class="closing-decor">🕷️ ❤️ 🏐 🦇 ⭐</div>
-
-      <div class="signature">com amor, <span>♡</span></div>
-
-      <a href="#inicio" class="back-top">Voltar ao começo ↑</a>
-
-    </section>
-
-  </main>
-
-  <footer>
-    OUR LITTLE WORLD · FEITO COM AMOR <span>♡</span>
-  </footer>
-
-  <div class="modal" id="letterModal" aria-hidden="true">
-
-    <div class="modal-backdrop" data-close></div>
-
-    <article class="letter-paper" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
-      <button class="modal-close" data-close aria-label="Fechar">×</button>
-
-      <p class="section-kicker">UMA CARTA PARA VOCÊ 💌</p>
-
-      <h2 id="modalTitle"></h2>
-
-      <div id="modalText" class="modal-text"></div>
-
-      <p class="letter-sign">com amor, ♡</p>
-
-    </article>
-
-  </div>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
