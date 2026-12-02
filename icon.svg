@@ -7,21 +7,21 @@
   </defs>
 
   <!-- Sombra da estrela -->
-  <path
-    d="M256 45 L302 175 L445 185 L335 278 L375 430 L256 345 L137 430 L177 278 L67 185 L210 175 Z"
-    fill="#000000"
-    opacity=".25"
-    filter="url(#shadow)"
-  />
+<path
+  d="M256 8 L315 170 L504 180 L358 294 L410 504 L256 385 L102 504 L154 294 L8 180 L197 170 Z"
+  fill="#000000"
+  opacity=".25"
+  filter="url(#shadow)"
+/>
 
-  <!-- Estrela com contorno fino -->
-  <path
-    d="M256 45 L302 175 L445 185 L335 278 L375 430 L256 345 L137 430 L177 278 L67 185 L210 175 Z"
-    fill="#A9C7E8"
-    stroke="#202630"
-    stroke-width="4"
-    stroke-linejoin="round"
-  />
+<!-- Estrela ampliada com contorno -->
+<path
+  d="M256 8 L315 170 L504 180 L358 294 L410 504 L256 385 L102 504 L154 294 L8 180 L197 170 Z"
+  fill="#A9C7E8"
+  stroke="#202630"
+  stroke-width="4"
+  stroke-linejoin="round"
+/>
   <!-- Contorno do estetoscópio -->
   <g fill="none"
      stroke="#202630"
