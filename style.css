@@ -905,3 +905,101 @@ h1 {
   }
 
 }
+/* ========================================
+   BIBLIOTECA DE PDFs
+======================================== */
+
+.biblioteca-panel {
+    margin-top: 25px;
+}
+
+.biblioteca-panel label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.biblioteca-panel input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+}
+
+.biblioteca-panel .primary {
+    margin-top: 10px;
+}
+
+.biblioteca-linha {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 28px 0;
+}
+
+.biblioteca-conta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    margin: 9px 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    color: var(--ink);
+    font-weight: 600;
+    text-align: left;
+}
+
+.biblioteca-conta:hover {
+    background: #F0F3F6;
+}
+
+.biblioteca-conta span:last-child {
+    color: #657F9C;
+    font-size: 12px;
+}
+
+.biblioteca-arquivo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin: 10px 0;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.biblioteca-arquivo div {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.biblioteca-arquivo button {
+    padding: 9px 12px;
+}
+
+@media(max-width: 650px) {
+    .biblioteca-arquivo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .biblioteca-arquivo div {
+        width: 100%;
+    }
+
+    .biblioteca-arquivo button {
+        flex: 1;
+    }
+}
