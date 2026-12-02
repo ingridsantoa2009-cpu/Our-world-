@@ -639,6 +639,7 @@ function showPage(p){
   if(p==="home")showHome();
   else if(p==="redacao")showRedacao();
   else if(p==="simulados")showSimulados();
+  else if(p==="desempenho")showPerformance();
 }
 
 initNav();
