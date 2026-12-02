@@ -641,7 +641,54 @@ function showPage(p){
   else if(p==="simulados")showSimulados();
   else if(p==="desempenho")showPerformance();
 }
+function showPerformance(){
+  let geral = totalStats();
 
+  main.innerHTML = `
+    <div class="topline">
+      <div>
+        <h1>Desempenho</h1>
+        <p>Acompanhe seu progresso nos estudos.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>Progresso geral</span>
+        <strong>${geral.p}%</strong>
+      </div>
+
+      <div class="stat">
+        <span>Conteúdos concluídos</span>
+        <strong>${geral.d}</strong>
+      </div>
+
+      <div class="stat">
+        <span>Total de conteúdos</span>
+        <strong>${geral.n}</strong>
+      </div>
+    </div>
+
+    <h2>Progresso por matéria</h2>
+
+    ${keys.map(s => {
+      let a = subjectStats(s);
+
+      return `
+        <div class="subject-progress">
+          <div>
+            <strong>${s}</strong>
+            <span>${a.p}%</span>
+          </div>
+
+          <progress value="${a.p}" max="100"></progress>
+
+          <small>${a.d} de ${a.n} conteúdos concluídos</small>
+        </div>
+      `;
+    }).join("")}
+  `;
+}
 initNav();
 showHome();
 // =====================================
