@@ -197,12 +197,11 @@ async function cadastrarContaBiblioteca(event) {
         password: senha
     });
 
-    if (error) {
-        mensagem.textContent =
-            "Não foi possível criar a conta. Verifique se esse nome já existe.";
-        return;
-    }
-
+   if (error) {
+    mensagem.textContent = "Erro do Supabase: " + error.message;
+    console.error("Erro no cadastro:", error);
+    return;
+}
     if (!data.session) {
         mensagem.textContent =
             "A conta foi criada, mas o login automático não foi concluído. Verifique a configuração de confirmação de e-mail no Supabase.";
