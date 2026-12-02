@@ -3,10 +3,7 @@
 // ========================================
 
 const SUPABASE_URL = "https://nyawxepatkolhktrsrgj.supabase.co";
-
-const SUPABASE_URL = "https://nyawxepatkolhktrsrgj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Qaa8xNqqGFH73DNS6-76Ww_6t17vbT";
-const bibliotecaDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const bibliotecaDB = window.supabase.createClient(
     SUPABASE_URL,
