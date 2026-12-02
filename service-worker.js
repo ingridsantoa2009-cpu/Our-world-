@@ -1,4 +1,4 @@
-const CACHE_NAME = "medicina-enem-v4";
+const CACHE_NAME = "medicina-enem-v5";
 
 const FILES_TO_CACHE = [
     "./",
@@ -6,6 +6,7 @@ const FILES_TO_CACHE = [
     "./style.css",
     "./script.js",
     "./manifest.json",
+    "./biblioteca.js",
     "./icon.svg"
 ];
 
