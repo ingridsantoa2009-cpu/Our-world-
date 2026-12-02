@@ -1528,6 +1528,282 @@ function showPerformance(){
   `;
 
 }
+// ==========================================
+// REGISTRO E ANÁLISE DE QUESTÕES
+// ==========================================
+
+function renderQuestionTracker(){
+
+  if(!state.questions){
+    state.questions = [];
+  }
+
+  const mainElement = document.getElementById("main");
+
+  const questions = state.questions;
+
+  const total = questions.reduce((sum, item) =>
+    sum + item.total, 0
+  );
+
+  const correct = questions.reduce((sum, item) =>
+    sum + item.correct, 0
+  );
+
+  const wrong = total - correct;
+
+  const percentage = total > 0
+    ? Math.round((correct / total) * 100)
+    : 0;
+
+  const subjectResults = keys.map(subject => {
+
+    const records = questions.filter(item =>
+      item.subject === subject
+    );
+
+    const subjectTotal = records.reduce((sum, item) =>
+      sum + item.total, 0
+    );
+
+    const subjectCorrect = records.reduce((sum, item) =>
+      sum + item.correct, 0
+    );
+
+    return {
+      name: subject,
+      total: subjectTotal,
+      correct: subjectCorrect,
+      percentage: subjectTotal > 0
+        ? Math.round((subjectCorrect / subjectTotal) * 100)
+        : 0
+    };
+
+  }).filter(item => item.total > 0);
+
+  const recent = [...questions].reverse().slice(0, 5);
+
+  mainElement.insertAdjacentHTML("beforeend", `
+
+    <section class="performance-panel" id="questionTracker">
+
+      <h2>Desempenho em questões</h2>
+
+      <p class="performance-subtitle">
+        Registre suas resoluções e acompanhe seu aproveitamento.
+      </p>
+
+      <div class="performance-cards">
+
+        <div class="performance-card">
+          <span>Questões resolvidas</span>
+          <strong>${total}</strong>
+        </div>
+
+        <div class="performance-card">
+          <span>Acertos</span>
+          <strong>${correct}</strong>
+        </div>
+
+        <div class="performance-card">
+          <span>Erros</span>
+          <strong>${wrong}</strong>
+        </div>
+
+        <div class="performance-card">
+          <span>Aproveitamento</span>
+          <strong>${percentage}%</strong>
+        </div>
+
+      </div>
+
+      <h3 style="margin-top:28px">Registrar atividade</h3>
+
+      <form id="questionForm" class="question-form">
+
+        <label>
+          Matéria
+
+          <select id="questionSubject" required>
+            <option value="">Selecione uma matéria</option>
+
+            ${keys.map(subject => `
+              <option value="${subject}">${subject}</option>
+            `).join("")}
+
+          </select>
+        </label>
+
+        <label>
+          Assunto estudado
+
+          <input
+            type="text"
+            id="questionTopic"
+            placeholder="Ex.: Funções, Revolução Francesa..."
+            maxlength="100"
+          >
+        </label>
+
+        <label>
+          Total de questões
+
+          <input
+            type="number"
+            id="questionTotal"
+            min="1"
+            max="1000"
+            required
+            placeholder="Ex.: 20"
+          >
+        </label>
+
+        <label>
+          Quantidade de acertos
+
+          <input
+            type="number"
+            id="questionCorrect"
+            min="0"
+            max="1000"
+            required
+            placeholder="Ex.: 15"
+          >
+        </label>
+
+        <button type="submit" class="question-save">
+          Registrar questões
+        </button>
+
+      </form>
+
+      <h3 style="margin-top:30px">Rendimento por matéria</h3>
+
+      <div class="subject-analysis">
+
+        ${
+          subjectResults.length === 0
+          ? `<p class="performance-note">
+              Você ainda não registrou questões.
+            </p>`
+          : subjectResults.map(item => `
+
+            <div class="subject-analysis-item">
+
+              <div class="subject-analysis-top">
+                <strong>${item.name}</strong>
+                <span>${item.percentage}%</span>
+              </div>
+
+              <div class="subject-analysis-bar">
+                <div
+                  class="subject-analysis-fill"
+                  style="width:${item.percentage}%"
+                ></div>
+              </div>
+
+              <small>
+                ${item.correct} acertos de ${item.total} questões.
+              </small>
+
+            </div>
+
+          `).join("")
+        }
+
+      </div>
+
+      <h3 style="margin-top:30px">Atividades recentes</h3>
+
+      <div class="question-history">
+
+        ${
+          recent.length === 0
+          ? `<p class="performance-note">
+              Nenhuma atividade registrada até agora.
+            </p>`
+          : recent.map(item => `
+
+            <div class="question-history-item">
+
+              <div>
+                <strong>${item.subject}</strong>
+                <small>${escapeHtml(item.topic || "Assunto não informado")}</small>
+              </div>
+
+              <div>
+                <strong>${item.correct}/${item.total}</strong>
+                <small>${Math.round(item.correct / item.total * 100)}% de acertos</small>
+              </div>
+
+            </div>
+
+          `).join("")
+        }
+
+      </div>
+
+    </section>
+
+  `);
+
+  const form = document.getElementById("questionForm");
+
+  form.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const subject = document.getElementById("questionSubject").value;
+
+    const topic = document.getElementById("questionTopic").value.trim();
+
+    const questionTotal = Number(
+      document.getElementById("questionTotal").value
+    );
+
+    const questionCorrect = Number(
+      document.getElementById("questionCorrect").value
+    );
+
+    if(
+      !subject ||
+      !Number.isInteger(questionTotal) ||
+      !Number.isInteger(questionCorrect) ||
+      questionTotal < 1 ||
+      questionCorrect < 0 ||
+      questionCorrect > questionTotal
+    ){
+
+      alert("Confira os dados. Os acertos não podem superar o total de questões.");
+
+      return;
+    }
+
+    state.questions.push({
+
+      id: Date.now(),
+
+      subject: subject,
+
+      topic: topic,
+
+      total: questionTotal,
+
+      correct: questionCorrect,
+
+      date: new Date().toISOString()
+
+    });
+
+    save();
+
+    showPerformance();
+
+   `;
+
+  renderQuestionTracker();
+
+}
 initNav();
 showHome();
 // =====================================
