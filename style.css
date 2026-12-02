@@ -1003,3 +1003,36 @@ h1 {
         flex: 1;
     }
 }
+/* BOTÃO PERSONALIZADO PARA ESCOLHER PDF */
+
+#arquivoBiblioteca {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #E2E4E7;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #777B83;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#arquivoBiblioteca::file-selector-button {
+    background: #343A40;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-right: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#arquivoBiblioteca::file-selector-button:hover {
+    background: #505861;
+}
