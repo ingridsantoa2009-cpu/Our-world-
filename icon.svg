@@ -6,28 +6,29 @@
     </filter>
   </defs>
 
-  <!-- Fundo -->
-  <rect width="512" height="512" rx="90" fill="#202630"/>
-
   <!-- Sombra da estrela -->
   <path
-    d="M256 75 L302 190 L425 198 L330 280 L365 405 L256 332 L147 405 L182 280 L87 198 L210 190 Z"
+    d="M256 45 L302 175 L445 185 L335 278 L375 430 L256 345 L137 430 L177 278 L67 185 L210 175 Z"
     fill="#000000"
     opacity=".25"
     filter="url(#shadow)"
   />
 
-  <!-- Estrela -->
+  <!-- Estrela com contorno fino -->
   <path
-    d="M256 75 L302 190 L425 198 L330 280 L365 405 L256 332 L147 405 L182 280 L87 198 L210 190 Z"
+    d="M256 45 L302 175 L445 185 L335 278 L375 430 L256 345 L137 430 L177 278 L67 185 L210 175 Z"
     fill="#A9C7E8"
+    stroke="#202630"
+    stroke-width="4"
+    stroke-linejoin="round"
   />
+  <!-- Contorno do estetoscópio -->
+  <g fill="none"
+     stroke="#202630"
+     stroke-width="25"
+     stroke-linecap="round"
+     stroke-linejoin="round">
 
-  <!-- Estetoscópio -->
-  <g fill="none" stroke="#FFFFFF" stroke-width="17"
-     stroke-linecap="round" stroke-linejoin="round">
-
-    <!-- Tubos superiores -->
     <path d="M177 112
              C125 112 119 153 126 202
              L142 264
@@ -36,31 +37,47 @@
              L289 157
              C289 130 276 112 250 112"/>
 
-    <!-- Tubo inferior -->
     <path d="M237 319
              C227 375 275 384 318 354
              L365 318"/>
 
   </g>
 
-  <!-- Pontas do estetoscópio -->
-  <rect x="151" y="94" width="48" height="30" rx="14" fill="#FFFFFF"/>
-  <rect x="229" y="94" width="48" height="30" rx="14" fill="#FFFFFF"/>
+  <!-- Interior branco do estetoscópio -->
+  <g fill="none"
+     stroke="#FFFFFF"
+     stroke-width="17"
+     stroke-linecap="round"
+     stroke-linejoin="round">
 
-  <!-- Auscultador -->
-  <circle cx="380" cy="304" r="43" fill="#FFFFFF"/>
-  <circle cx="380" cy="304" r="31" fill="#DCE5EF"/>
-  <circle cx="380" cy="304" r="20" fill="#FFFFFF"/>
+    <path d="M177 112
+             C125 112 119 153 126 202
+             L142 264
+             C153 310 197 337 237 319
+             C276 302 289 264 289 220
+             L289 157
+             C289 130 276 112 250 112"/>
 
-  <!-- Texto -->
-  <text
-    x="256"
-    y="465"
-    text-anchor="middle"
-    font-family="Arial, sans-serif"
-    font-size="65"
-    font-weight="bold"
-    letter-spacing="5"
-    fill="#FFFFFF">MEDICINA</text>
+    <path d="M237 319
+             C227 375 275 384 318 354
+             L365 318"/>
+
+  </g>
+
+  <!-- Ponteiras com contorno -->
+  <g stroke="#202630" stroke-width="8">
+    <rect x="151" y="94" width="48" height="30" rx="14" fill="#FFFFFF"/>
+    <rect x="229" y="94" width="48" height="30" rx="14" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Auscultador com contorno -->
+  <circle cx="380" cy="304" r="43"
+          fill="#FFFFFF" stroke="#202630" stroke-width="9"/>
+
+  <circle cx="380" cy="304" r="31"
+          fill="#DCE5EF" stroke="#202630" stroke-width="5"/>
+
+  <circle cx="380" cy="304" r="20"
+          fill="#FFFFFF"/>
 
 </svg>
