@@ -126,11 +126,10 @@ async function mostrarContasBiblioteca() {
         </div>
     `;
 
-    const { data, error } = await bibliotecaDB
-        .from("perfis_biblioteca")
-        .select("nome_usuario")
-        .order("nome_usuario");
-
+const { data, error } = await bibliotecaDB
+    .from("perfis_biblioteca")
+    .select("nome_usuario")
+    .order("nome_usuario");
     const lista = document.getElementById("listaContasBiblioteca");
 
     if (error) {
