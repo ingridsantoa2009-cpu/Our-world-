@@ -1799,7 +1799,7 @@ function renderQuestionTracker(){
 
     showPerformance();
 
-   `;
+      `;
 
   renderQuestionTracker();
 
