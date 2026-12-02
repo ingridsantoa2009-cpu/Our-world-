@@ -85,7 +85,7 @@ async function mostrarContasBiblioteca() {
 
             <p>Crie sua própria biblioteca particular.</p>
 
-            <form id="formCadastroBiblioteca">
+            <form id="formCadastroBiblioteca" onsubmit="cadastrarContaBiblioteca(event); return false;">
 
                 <label>Nome de usuário</label>
                 <input
