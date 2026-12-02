@@ -363,7 +363,35 @@ function showSubject(s){
 }
 
 function markItem(id,el){
+
+  // Atualiza o estado do conteúdo
   state.checks[id]=el.checked;
+
+  // Cria o histórico, caso ainda não exista
+  if(!state.history){
+    state.history=[];
+  }
+
+  // Registra a conclusão do conteúdo
+  if(el.checked){
+
+    state.history.push({
+      id:id,
+      date:new Date().toISOString(),
+      action:"concluido"
+    });
+
+  }else{
+
+    state.history.push({
+      id:id,
+      date:new Date().toISOString(),
+      action:"desmarcado"
+    });
+
+  }
+
+  // Salva tudo no dispositivo
   save();
 
   el.closest(".item").classList.toggle("done",el.checked);
@@ -376,7 +404,6 @@ function markItem(id,el){
     showSubject(page);
   }
 }
-
 function toggleGroup(el){
   let items=el.nextElementSibling;
   items.style.display=items.style.display==="none"?"grid":"none";
@@ -641,53 +668,865 @@ function showPage(p){
   else if(p==="simulados")showSimulados();
   else if(p==="desempenho")showPerformance();
 }
+// ==========================================
+// SISTEMA DE ANÁLISE DO DESEMPENHO
+// ==========================================
+
+// Retorna a data no formato AAAA-MM-DD
+function getDateKey(date){
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+
+// Recupera somente as conclusões que continuam válidas
+function getValidCompletionEvents(){
+
+  if(!state.history){
+    return [];
+  }
+
+  const latestEvents = {};
+
+  state.history.forEach(event => {
+    latestEvents[event.id] = event;
+  });
+
+  const validEvents = [];
+
+  Object.keys(latestEvents).forEach(id => {
+
+    const event = latestEvents[id];
+
+    if(
+      state.checks[id] === true &&
+      event.action === "concluido"
+    ){
+      validEvents.push({
+        id: id,
+        date: new Date(event.date)
+      });
+    }
+
+  });
+
+  return validEvents;
+}
+
+
+// Calcula os conteúdos concluídos em cada dia
+function getDailyStudyData(days = 7){
+
+  const events = getValidCompletionEvents();
+
+  const result = [];
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  for(let i = days - 1; i >= 0; i--){
+
+    const date = new Date(today);
+    date.setDate(today.getDate() - i);
+
+    const key = getDateKey(date);
+
+    const total = events.filter(event => {
+      return getDateKey(event.date) === key;
+    }).length;
+
+    result.push({
+      date: date,
+      key: key,
+      total: total
+    });
+
+  }
+
+  return result;
+}
+
+
+// Calcula a média diária de conteúdos concluídos
+function getDailyAverage(days = 7){
+
+  const data = getDailyStudyData(days);
+
+  const total = data.reduce((sum, day) => {
+    return sum + day.total;
+  }, 0);
+
+  return total / days;
+}
+
+
+// Compara dois períodos de estudo
+function compareStudyPeriods(){
+
+  const current = getDailyStudyData(7);
+
+  const previous = getDailyStudyData(14).slice(0, 7);
+
+  const currentTotal = current.reduce((sum, day) => {
+    return sum + day.total;
+  }, 0);
+
+  const previousTotal = previous.reduce((sum, day) => {
+    return sum + day.total;
+  }, 0);
+
+  let difference = 0;
+  let status = "estavel";
+
+  if(previousTotal === 0 && currentTotal > 0){
+
+    status = "inicio";
+
+  }else if(previousTotal > 0){
+
+    difference = ((currentTotal - previousTotal) / previousTotal) * 100;
+
+    if(difference > 5){
+      status = "subiu";
+    }else if(difference < -5){
+      status = "desceu";
+    }
+
+  }
+
+  return {
+    currentTotal,
+    previousTotal,
+    difference: Math.round(difference),
+    status
+  };
+}
+// ==========================================
+// GRÁFICO DE DESEMPENHO
+// ==========================================
+
+function buildPerformanceChart(){
+
+  const data = getDailyStudyData(14);
+
+  const width = 760;
+  const height = 290;
+
+  const left = 45;
+  const right = 20;
+  const top = 25;
+  const bottom = 45;
+
+  const chartWidth = width - left - right;
+  const chartHeight = height - top - bottom;
+
+  const maxValue = Math.max(
+    5,
+    ...data.map(day => day.total)
+  );
+
+  const points = data.map((day, index) => {
+
+    const x = left + (index / (data.length - 1)) * chartWidth;
+
+    const y = top + chartHeight -
+      (day.total / maxValue) * chartHeight;
+
+    return {
+      x,
+      y,
+      total: day.total,
+      date: day.date
+    };
+
+  });
+
+  const line = points.map(point =>
+    `${point.x},${point.y}`
+  ).join(" ");
+
+  const area = `
+    ${left},${top + chartHeight}
+    ${line}
+    ${left + chartWidth},${top + chartHeight}
+  `;
+
+  const grid = [0, 1, 2, 3, 4].map(i => {
+
+    const y = top + (chartHeight / 4) * i;
+
+    const value = Math.round(maxValue * (4 - i) / 4);
+
+    return `
+      <line
+        x1="${left}"
+        y1="${y}"
+        x2="${width - right}"
+        y2="${y}"
+        stroke="#e5e7eb"
+        stroke-dasharray="5 5"
+      />
+
+      <text
+        x="${left - 12}"
+        y="${y + 4}"
+        text-anchor="end"
+        font-size="11"
+        fill="#777b83"
+      >${value}</text>
+    `;
+
+  }).join("");
+
+  const circles = points.map(point => `
+    <circle
+      cx="${point.x}"
+      cy="${point.y}"
+      r="5"
+      fill="#ffffff"
+      stroke="#5b67d8"
+      stroke-width="3"
+    >
+      <title>${point.total} conteúdos concluídos</title>
+    </circle>
+  `).join("");
+
+  const labels = points.map((point, index) => {
+
+    if(index % 2 !== 0 && index !== 13){
+      return "";
+    }
+
+    return `
+      <text
+        x="${point.x}"
+        y="${height - 12}"
+        text-anchor="middle"
+        font-size="11"
+        fill="#777b83"
+      >
+        ${String(point.date.getDate()).padStart(2, "0")}/${String(point.date.getMonth() + 1).padStart(2, "0")}
+      </text>
+    `;
+
+  }).join("");
+
+  return `
+    <div class="performance-chart">
+
+      <div class="chart-legend">
+        <span></span>
+        Conteúdos concluídos por dia
+      </div>
+
+      <svg
+        viewBox="0 0 ${width} ${height}"
+        role="img"
+        aria-label="Gráfico de conteúdos concluídos nos últimos 14 dias"
+      >
+
+        <defs>
+          <linearGradient id="performanceGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6875e8" stop-opacity=".30"/>
+            <stop offset="100%" stop-color="#6875e8" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+
+        ${grid}
+
+        <polygon
+          points="${area}"
+          fill="url(#performanceGradient)"
+        />
+
+        <polyline
+          points="${line}"
+          fill="none"
+          stroke="#5b67d8"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        ${circles}
+
+        ${labels}
+
+      </svg>
+
+    </div>
+  `;
+}
+
+
+// ==========================================
+// ANÁLISE DAS MATÉRIAS
+// ==========================================
+
+function getSubjectAnalysis(){
+
+  const events = getValidCompletionEvents();
+
+  const recentLimit = new Date();
+  recentLimit.setDate(recentLimit.getDate() - 7);
+  recentLimit.setHours(0, 0, 0, 0);
+
+  return keys.map(subject => {
+
+    const stats = subjectStats(subject);
+
+    const recent = events.filter(event => {
+
+      const subjectName = event.id.split("|")[0];
+
+      return subjectName === subject &&
+        event.date >= recentLimit;
+
+    }).length;
+
+    return {
+      name: subject,
+      completed: stats.d,
+      total: stats.n,
+      percentage: stats.p,
+      recent: recent
+    };
+
+  }).sort((a, b) => a.percentage - b.percentage);
+
+}
+
+
+// ==========================================
+// SUGESTÕES AUTOMÁTICAS
+// ==========================================
+
+function getStudySuggestions(){
+
+  const subjects = getSubjectAnalysis();
+
+  const suggestions = [];
+
+  const lowest = subjects.slice(0, 3);
+
+  lowest.forEach(subject => {
+
+    if(subject.percentage < 100){
+
+      suggestions.push({
+        title: `Reforce ${subject.name}`,
+        description:
+          `Você concluiu ${subject.percentage}% dos conteúdos dessa matéria. Reserve um tempo para avançar nos assuntos pendentes.`
+      });
+
+    }
+
+  });
+
+  const inactive = subjects
+    .filter(subject =>
+      subject.recent === 0 && subject.percentage < 100
+    )
+    .sort((a, b) => a.percentage - b.percentage);
+
+  if(inactive.length > 0){
+
+    suggestions.unshift({
+      title: `Retome ${inactive[0].name}`,
+      description:
+        "Essa matéria não teve conteúdos concluídos nos últimos 7 dias. Inclua uma revisão ou um novo tópico na sua próxima rotina."
+    });
+
+  }
+
+  if(suggestions.length === 0){
+
+    suggestions.push({
+      title: "Continue mantendo o equilíbrio",
+      description:
+        "Todas as matérias estão com os conteúdos cadastrados concluídos. Continue revisando e praticando por meio de questões e simulados."
+    });
+
+  }
+
+  return suggestions.slice(0, 4);
+
+}
+
+
+// ==========================================
+// PÁGINA COMPLETA DE DESEMPENHO
+// ==========================================
+
 function showPerformance(){
-  let geral = totalStats();
 
-  main.innerHTML = `
-    <div class="topline">
-      <div>
-        <h1>Desempenho</h1>
-        <p>Acompanhe seu progresso nos estudos.</p>
+  setActive("desempenho");
+
+  const mainElement = document.getElementById("main");
+
+  const geral = totalStats();
+
+  const average7 = getDailyAverage(7);
+  const average30 = getDailyAverage(30);
+
+  const comparison = compareStudyPeriods();
+
+  const subjects = getSubjectAnalysis();
+
+  const suggestions = getStudySuggestions();
+
+  let trendText = "Seu ritmo permaneceu estável.";
+
+  let trendColor = "#64748b";
+
+  let trendIcon = "→";
+
+  if(comparison.status === "subiu"){
+
+    trendText = "Seu ritmo de estudos aumentou!";
+    trendColor = "#16a36a";
+    trendIcon = "↗";
+
+  }else if(comparison.status === "desceu"){
+
+    trendText = "Seu ritmo de estudos diminuiu.";
+    trendColor = "#dc5555";
+    trendIcon = "↘";
+
+  }else if(comparison.status === "inicio"){
+
+    trendText = "Você começou a registrar sua atividade!";
+    trendColor = "#5b67d8";
+    trendIcon = "★";
+
+  }
+
+  mainElement.innerHTML = `
+
+    <style>
+
+      .performance-page{
+        display:flex;
+        flex-direction:column;
+        gap:24px;
+      }
+
+      .performance-header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:12px;
+      }
+
+      .performance-header h1{
+        margin:0 0 6px;
+      }
+
+      .performance-header p{
+        color:var(--muted);
+        margin:0;
+      }
+
+      .performance-cards{
+        display:grid;
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:14px;
+      }
+
+      .performance-card{
+        background:var(--paper);
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:20px;
+        box-shadow:var(--shadow);
+      }
+
+      .performance-card span{
+        display:block;
+        color:var(--muted);
+        font-size:13px;
+        margin-bottom:12px;
+      }
+
+      .performance-card strong{
+        font-size:27px;
+        display:block;
+      }
+
+      .performance-card small{
+        color:var(--muted);
+        display:block;
+        margin-top:7px;
+      }
+
+      .performance-panel{
+        background:var(--paper);
+        border:1px solid var(--line);
+        border-radius:18px;
+        padding:22px;
+        box-shadow:var(--shadow);
+      }
+
+      .performance-panel h2{
+        margin:0 0 8px;
+        font-size:19px;
+      }
+
+      .performance-subtitle{
+        color:var(--muted);
+        font-size:13px;
+        margin:0 0 20px;
+      }
+
+      .chart-legend{
+        display:flex;
+        align-items:center;
+        gap:9px;
+        font-size:12px;
+        color:var(--muted);
+        margin-bottom:10px;
+      }
+
+      .chart-legend span{
+        width:10px;
+        height:10px;
+        border-radius:50%;
+        background:#5b67d8;
+      }
+
+      .performance-chart{
+        width:100%;
+        overflow:hidden;
+      }
+
+      .performance-chart svg{
+        width:100%;
+        display:block;
+        overflow:visible;
+      }
+
+      .trend-box{
+        display:flex;
+        align-items:center;
+        gap:15px;
+        padding:18px;
+        border-radius:14px;
+        background:#f5f6fb;
+        margin-top:18px;
+      }
+
+      .trend-icon{
+        width:48px;
+        height:48px;
+        border-radius:14px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:26px;
+        font-weight:bold;
+        flex-shrink:0;
+      }
+
+      .trend-box strong{
+        display:block;
+        margin-bottom:5px;
+      }
+
+      .trend-box p{
+        color:var(--muted);
+        font-size:13px;
+        margin:0;
+      }
+
+      .subject-analysis{
+        display:flex;
+        flex-direction:column;
+        gap:17px;
+      }
+
+      .subject-analysis-item{
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+      }
+
+      .subject-analysis-top{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+      }
+
+      .subject-analysis-top strong{
+        font-size:14px;
+      }
+
+      .subject-analysis-top span{
+        color:var(--muted);
+        font-size:13px;
+      }
+
+      .subject-analysis-bar{
+        height:11px;
+        background:#eceef2;
+        border-radius:20px;
+        overflow:hidden;
+      }
+
+      .subject-analysis-fill{
+        height:100%;
+        border-radius:20px;
+        background:linear-gradient(90deg,#6674df,#8c9af5);
+      }
+
+      .subject-analysis-item small{
+        color:var(--muted);
+        font-size:12px;
+      }
+
+      .suggestion-list{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:13px;
+      }
+
+      .suggestion-item{
+        border:1px solid var(--line);
+        background:#fafbff;
+        padding:17px;
+        border-radius:14px;
+      }
+
+      .suggestion-item strong{
+        display:block;
+        margin-bottom:8px;
+        font-size:14px;
+      }
+
+      .suggestion-item p{
+        color:var(--muted);
+        font-size:13px;
+        line-height:1.6;
+        margin:0;
+      }
+
+      .performance-note{
+        font-size:12px;
+        line-height:1.6;
+        color:var(--muted);
+        margin-top:15px;
+      }
+
+      @media(max-width:850px){
+
+        .performance-cards{
+          grid-template-columns:repeat(2,minmax(0,1fr));
+        }
+
+      }
+
+      @media(max-width:520px){
+
+        .performance-panel{
+          padding:16px;
+        }
+
+        .performance-cards{
+          gap:9px;
+        }
+
+        .performance-card{
+          padding:14px;
+        }
+
+        .performance-card strong{
+          font-size:22px;
+        }
+
+        .suggestion-list{
+          grid-template-columns:1fr;
+        }
+
+      }
+
+    </style>
+
+
+    <div class="performance-page">
+
+      <div class="performance-header">
+
+        <div>
+          <h1>Desempenho</h1>
+          <p>Acompanhe sua evolução e organize seus estudos.</p>
+        </div>
+
       </div>
-    </div>
 
-    <div class="stats">
-      <div class="stat">
-        <span>Progresso geral</span>
-        <strong>${geral.p}%</strong>
+
+      <div class="performance-cards">
+
+        <div class="performance-card">
+          <span>Progresso geral</span>
+          <strong>${geral.p}%</strong>
+          <small>Dos conteúdos cadastrados</small>
+        </div>
+
+        <div class="performance-card">
+          <span>Conteúdos concluídos</span>
+          <strong>${geral.d}</strong>
+          <small>De ${geral.n} conteúdos</small>
+        </div>
+
+        <div class="performance-card">
+          <span>Média diária</span>
+          <strong>${average7.toFixed(1).replace(".", ",")}</strong>
+          <small>Últimos 7 dias</small>
+        </div>
+
+        <div class="performance-card">
+          <span>Média mensal</span>
+          <strong>${average30.toFixed(1).replace(".", ",")}</strong>
+          <small>Últimos 30 dias</small>
+        </div>
+
       </div>
 
-      <div class="stat">
-        <span>Conteúdos concluídos</span>
-        <strong>${geral.d}</strong>
-      </div>
 
-      <div class="stat">
-        <span>Total de conteúdos</span>
-        <strong>${geral.n}</strong>
-      </div>
-    </div>
+      <section class="performance-panel">
 
-    <h2>Progresso por matéria</h2>
+        <h2>Evolução dos estudos</h2>
 
-    ${keys.map(s => {
-      let a = subjectStats(s);
+        <p class="performance-subtitle">
+          Conteúdos concluídos diariamente nos últimos 14 dias.
+        </p>
 
-      return `
-        <div class="subject-progress">
-          <div>
-            <strong>${s}</strong>
-            <span>${a.p}%</span>
+        ${buildPerformanceChart()}
+
+        <div class="trend-box">
+
+          <div
+            class="trend-icon"
+            style="background:${trendColor}20;color:${trendColor}"
+          >
+            ${trendIcon}
           </div>
 
-          <progress value="${a.p}" max="100"></progress>
+          <div>
 
-          <small>${a.d} de ${a.n} conteúdos concluídos</small>
+            <strong style="color:${trendColor}">
+              ${trendText}
+            </strong>
+
+            <p>
+              Últimos 7 dias: ${comparison.currentTotal} conteúdos.
+              Período anterior: ${comparison.previousTotal} conteúdos.
+              ${
+                comparison.status === "subiu" ||
+                comparison.status === "desceu"
+                ? `Variação de ${Math.abs(comparison.difference)}%.`
+                : ""
+              }
+            </p>
+
+          </div>
+
         </div>
-      `;
-    }).join("")}
+
+        <p class="performance-note">
+          O gráfico considera os conteúdos concluídos após a ativação do histórico.
+          Dias sem conclusões aparecem com valor zero.
+        </p>
+
+      </section>
+
+
+      <section class="performance-panel">
+
+        <h2>Distribuição por matéria</h2>
+
+        <p class="performance-subtitle">
+          Veja quanto você já avançou em cada disciplina.
+        </p>
+
+        <div class="subject-analysis">
+
+          ${subjects.map(subject => `
+
+            <div class="subject-analysis-item">
+
+              <div class="subject-analysis-top">
+
+                <strong>${subject.name}</strong>
+
+                <span>${subject.percentage}%</span>
+
+              </div>
+
+              <div class="subject-analysis-bar">
+
+                <div
+                  class="subject-analysis-fill"
+                  style="width:${subject.percentage}%"
+                ></div>
+
+              </div>
+
+              <small>
+                ${subject.completed} de ${subject.total} conteúdos concluídos.
+                ${subject.recent} concluídos nos últimos 7 dias.
+              </small>
+
+            </div>
+
+          `).join("")}
+
+        </div>
+
+      </section>
+
+
+      <section class="performance-panel">
+
+        <h2>Recomendações de estudo</h2>
+
+        <p class="performance-subtitle">
+          Sugestões baseadas no andamento das suas matérias.
+        </p>
+
+        <div class="suggestion-list">
+
+          ${suggestions.map(suggestion => `
+
+            <div class="suggestion-item">
+
+              <strong>${suggestion.title}</strong>
+
+              <p>${suggestion.description}</p>
+
+            </div>
+
+          `).join("")}
+
+        </div>
+
+        <p class="performance-note">
+          As recomendações consideram os conteúdos marcados como concluídos
+          e não representam uma avaliação do seu domínio real da matéria.
+          Para avaliar a aprendizagem, também será importante considerar
+          questões, simulados e redações.
+        </p>
+
+      </section>
+
+    </div>
+
   `;
+
 }
 initNav();
 showHome();
