@@ -1795,13 +1795,11 @@ function renderQuestionTracker(){
 
     });
 
-    save();
+       save();
 
     showPerformance();
 
-      `;
-
-  renderQuestionTracker();
+  });
 
 }
 initNav();
