@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  
+ <!-- Fundo -->
+  <rect width="512" height="512" rx="90" fill="#202630"/>
 
   <defs>
     <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
